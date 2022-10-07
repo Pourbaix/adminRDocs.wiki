@@ -61,7 +61,7 @@ Cliquer sur sur "Créer/Enregistrer une VM", ensuite "créer une machine vituell
 
 ![image](https://user-images.githubusercontent.com/91373823/194575082-dc0e5736-3e90-4d61-a1ac-a1c7f0edf0f9.png)
 
-Si vous n'avez pas assez de place pour installer toutes les machine, vous devez augmenter la taille de votre Data Store, aller vous amuser dans la partie Toubleshooting [2].
+Si vous n'avez pas assez de place pour installer toutes les machine, vous devez augmenter la taille de votre Data Store, aller vous amuser dans la partie Toubleshooting [[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie).
 
 Ensuite, nommer et choisisser un OS invité.
 
