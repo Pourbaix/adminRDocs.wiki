@@ -1,7 +1,6 @@
 # Découverte ESXi
 
 ## Installation de ESXI:
-# Découverte ESXi
 
 Pour commencer, il faut se rendre sur le site web de VMWare ESKi [[1]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibligraphie) pour télécharger l'iso d'installation.
 
