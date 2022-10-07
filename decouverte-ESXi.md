@@ -74,6 +74,56 @@ Ensuite, nommer et choisisser un OS invité.
 
 ## Troubleshooting:
 
+### Problème au lancement de la vm ESXI:
+
+Dans la pluspart des cas, désactiver l'hyperviseur Windows résous les problèmes de virtualisation au lancement de la VM.
+Pour le désactiver, lancer une ligne de commande powerShell en temps qu'administrateur et entrer la commande "bcdedit /set hypervisorlaunchtype off".
+
+
+### Augmenter la taille du datastore:
+
+Pour augmenter la taille du data store, 2 techniques existent:
+
+- En interface graphique 
+- En ligne de commande via ssh 
+
+1. **Interface graphique**:
+
+Pour augmenter la taille de votre dataStore, cliquer sur ce dernier dnas la partie gauche de la page (section navigateur).
+Une fois dans la section détail du dataStore cliquer sur augmenter la capacité.
+Sélectioner ensuite "développer une extension de banque de données VMFS" puis sélectionner votre disque.
+Pour finir sélectionner la partie VMFS sur le schéma de gauche et augmenter la taille de cette section en glissant le curseur vers la droite.
+Il suffit juste de cliquer sur terminer pour augmenter la taille de votre dataStore.
+
+*Malheureusement cela ne fonctionne pas dans la majorité des cas. Mais pas d'inquiétude, vous pouvez toujours vous référer à la partie "ligne de commande(ssh)".*
+
+
+2. **Ligne de commande (SSH)**: 
+
+Pour augmenter la taille du dataStore via la ligne de commande, il faut d'abord activé ssh sur ESXI.
+
+1 - La première manière est de vous rendre dans la partie hôte du navigateur et de cliquer sur gérer.
+Ensuite sélectionner TSM-SSH dans les services et cliquer sur démarrer.
+
+2 - Dans vmware (ESXI), aller dans les paramètre, dans la section "Troubleshooting Options" et activer le ssh.
+
+Maintenant que le ssh est activé, nous allons nous connecter à notre machine ESXi avec putty. Il vous suffit d'utiliser la même adresse ip que celle utilisée dans le navigateur.
+Une fois l'adresse ip précisée, une ligne de commande s'ouvre et vous demande un user et un password; entrer root et le mot de passe que vous avez définit dans ESXI.
+
+Une fois la connexion établie, il va falloir encoder toute une série de commandes. 
+
+Notter que le "DeviceName" correspond au nom du dataStore (qui est unique) qui est trouvable dans les paramètres de ce dernier dans le navigateur.
+
+1. Exécuter la commande {partedUtil getptbl "/vmfs/devices/disks/DeviceName"} qui permet d'afficher les différentes partitions sur le disque (datastore).
+Notter bien que la partition à augmenter est la numéro 8 dans la prupart des cas. Notter également son numéro de début de secteur car nous l'utiliserons plus tard.
+
+2. Exécuter la commande {partedUtil fixGpt "/vmfs/devices/disks/DeviceName"}. Cette dernière permet de s'assurer qu'il n'y a pas de problème de partition dans le dataStore.
+
+3. Exécuter la commande {partedUtil getUsableSectors "/vmfs/devices/disks/DeviceName"} pour trouver le numéro de fin de secteur qui devra également être utilisé plus tard.
+
+4. Exécuter la commande {partedUtil resize "/vmfs/devices/disks/DeviceName" 8 NewStartSector NewEndSector} où NewStartSector viens de la commande 1 et NewEndSector de la commande 3.
+
+Une fois la commande 4 exécutée, il reste une dernière commande à exécuter pour augmenter la taille du file systeme du VMFS: {vmkfstools --growfs "/vmfs/devices/disks/DeviceName:PartitionNumber" "/vmfs/devices/disks/DeviceName:PartitionNumber"}.
 
 ## Bibligraphie
 1. VMWare ESXI 7 : https://www.vmware.com/be/products/esxi-and-esx.html
