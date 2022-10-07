@@ -1,15 +1,81 @@
 # Découverte ESXi
 
-## Matériel requis:
-
--	VMWare ESXI 7 : https://www.vmware.com/be/products/esxi-and-esx.html
--	ISO de CentOS (netinstall): https://wiki.centos.org/Download
--	VMWare workstation player 16: https://www.vmware.com/be/products/workstation-player/workstation-player-evaluation.html
-
-
 ## Installation de ESXI:
+# Découverte ESXi
+
+Pour commencer, il faut se rendre sur le site web de VMWare ESKi [[1]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibligraphie) pour télécharger l'iso d'installation.
+
+Ensuite, lancer VMWare
+Sélectionnez "Create a New Virtual Machine"
+
+![image](https://user-images.githubusercontent.com/91373823/194567755-19712545-28d9-4d49-96bd-5d821dd3e1ab.png)
+
+Sélectionnez l'image iso que vous venez de télécharger
+
+![image](https://user-images.githubusercontent.com/91373823/194567825-d42a716c-f791-4c57-8803-6788a48c759e.png)
+
+Donner un nom à votre machine virtuel
+
+Choisissez une taille adéquate pour ESXi (recommandé de mettre minimum 175/190GB afin que nous aurons assez d'espace disque pour toutes les VMs que nous allons utiliser).
+
+![image](https://user-images.githubusercontent.com/91373823/194567871-28f8c8a9-17a3-4079-90e3-533959e1c89a.png)
+
+Une fois que la VM à été créer, sélectionner la parmis la liste des VMs et démarrer là.
+
+![image](https://user-images.githubusercontent.com/91373823/194568293-a08649e0-1370-44d1-a410-e75b50c61824.png)
+
+--> :warning: Si vous rencontrez des des erreurs lors du lancement de celle-ci, réferrer vous à la section [Troubleshooting](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#troubleshooting).
+
+Suiver la procédure d'installation en appuyant sur Enter.
+
+![image](https://user-images.githubusercontent.com/91373823/194569507-3a3a2679-3854-458d-a266-db113861e66f.png)
+
+Accepter également les condition d'utilisation du logiciel en appuyant sur F11.
+
+Sélectionner le disque sur lequel vous voulez que l'installation soient faite.
+
+![image](https://user-images.githubusercontent.com/91373823/194570142-1b43e484-68e2-4d84-8bbf-00bf5808c037.png)
+
+Ensuite, choisisser le clavier "Belgium" si vous avez un clivier AZERTY pour ne pas rencontrer de problème ultérieurement.
+
+![image](https://user-images.githubusercontent.com/91373823/194570591-54786b7b-42e7-44c5-bddb-93b35154de8b.png)
+
+Patienter durant l'installation
+
+![image](https://user-images.githubusercontent.com/91373823/194571269-34ba4f68-a2ab-4ead-9212-3277597dcb44.png)
+
+Appuyer sur "Reboot ..."
+
+![image](https://user-images.githubusercontent.com/91373823/194571654-7d9babfb-51c5-45a6-8859-8b58452ae25c.png)
+
+Connecter vous sur l'adresse mentionner.
+
+![image](https://user-images.githubusercontent.com/91373823/194572536-0b453da1-8c38-4bfc-b0d3-5c84d30c9311.png)
+
+Il est probable que lorsque vous ouvrer la page dans votre navigateur, celui-ci vous indique que la connexion n'est pas privé ! Cependant, accépter quand-même et continuer sur le site qui est marqué comme dangereux.
+
+![image](https://user-images.githubusercontent.com/91373823/194573109-c8ac5617-5c23-4cd7-bef4-7997105ca0ea.png)
+
+Authentifier vous à l'aide du nom d'utilisateur qui est par défaut "root" et le mot de passe que vous avez préciser lors de l'installtion.
+
+Cliquer sur sur "Créer/Enregistrer une VM", ensuite "créer une machine vituelle" et enfin cliquer sur "suivant".
+
+![image](https://user-images.githubusercontent.com/91373823/194575082-dc0e5736-3e90-4d61-a1ac-a1c7f0edf0f9.png)
+
+Si vous n'avez pas assez de place pour installer toutes les machine, vous devez augmenter la taille de votre Data Store, aller vous amuser dans la partie Toubleshooting [2].
+
+Ensuite, nommer et choisisser un OS invité.
+
+![image](https://user-images.githubusercontent.com/91373823/194582776-bd54aaf0-1308-464e-804d-b988264c34c4.png)
 
 
 
 
-## Troubleshooting: 
+
+## Troubleshooting:
+
+
+## Bibligraphie
+1. VMWare ESXI 7 : https://www.vmware.com/be/products/esxi-and-esx.html
+2. ISO de CentOS (netinstall): http://centos.cu.be/7.9.2009/isos/x86_64/
+3. VMWare workstation player 16: https://www.vmware.com/be/products/workstation-player/workstation-player-evaluation.html
