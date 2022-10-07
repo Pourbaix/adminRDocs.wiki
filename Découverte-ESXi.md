@@ -72,6 +72,18 @@ Cliquer sur "Mettre sous tension"
 Faîtes de même pour les 3 machines.
 
 
+# Installation CentOS
+
+### Choisisser la langue et le clavier
+![image](https://user-images.githubusercontent.com/91373823/194601432-a1c0cecc-275c-4855-b7c5-ea9f2e782f4f.png)
+
+### Choisisser le disque sur lequel l'OS serait installé et installé-le !
+![image](https://user-images.githubusercontent.com/91373823/194601825-d4ddd38d-ae65-4441-a37b-8ef782569031.png)
+![image](https://user-images.githubusercontent.com/91373823/194601991-1b710312-4c39-4a32-95e7-eb7920f319fd.png)
+![image](https://user-images.githubusercontent.com/91373823/194602141-e0877ea6-ad2f-4422-837d-da38d40236ea.png)
+![image](https://user-images.githubusercontent.com/91373823/194602353-82f8cd9b-49b0-4d07-8c22-2bb4f651db7f.png)
+
+
 
 
 
