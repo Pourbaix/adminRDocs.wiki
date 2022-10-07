@@ -1,5 +1,3 @@
-# Découverte ESXi
-
 ## Installation de ESXI:
 
 Pour commencer, il faut se rendre sur le site web de VMWare ESKi [[1]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibligraphie) pour télécharger l'iso d'installation.
@@ -66,6 +64,12 @@ Si vous n'avez pas assez de place pour installer toutes les machine, vous devez 
 Ensuite, nommer et choisisser un OS invité.
 
 ![image](https://user-images.githubusercontent.com/91373823/194582776-bd54aaf0-1308-464e-804d-b988264c34c4.png)
+
+Cliquer sur "Mettre sous tension"
+
+![image](https://user-images.githubusercontent.com/91373823/194599966-13cb7fe6-6d3d-4c2e-b3ee-177dcfd10f2f.png)
+
+Faîtes de même pour les 3 machines.
 
 
 
