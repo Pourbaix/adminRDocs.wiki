@@ -80,7 +80,7 @@ Dans la pluspart des cas, désactiver l'hyperviseur Windows résous les problèm
 Pour le désactiver, lancer une ligne de commande powerShell en temps qu'administrateur et entrer la commande "bcdedit /set hypervisorlaunchtype off".
 
 
-### Augmenter la taille du datastore:
+### Augmenter la taille du datastore [[4]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie):
 
 Pour augmenter la taille du data store, 2 techniques existent:
 
@@ -125,7 +125,9 @@ Notter bien que la partition à augmenter est la numéro 8 dans la prupart des c
 
 Une fois la commande 4 exécutée, il reste une dernière commande à exécuter pour augmenter la taille du file systeme du VMFS: {vmkfstools --growfs "/vmfs/devices/disks/DeviceName:PartitionNumber" "/vmfs/devices/disks/DeviceName:PartitionNumber"}.
 
-## Bibligraphie
+## Bibliographie:
+
 1. VMWare ESXI 7 : https://www.vmware.com/be/products/esxi-and-esx.html
 2. ISO de CentOS (netinstall): http://centos.cu.be/7.9.2009/isos/x86_64/
 3. VMWare workstation player 16: https://www.vmware.com/be/products/workstation-player/workstation-player-evaluation.html
+4. https://www.ubackup.com/enterprise-backup/failed-to-expand-vmfs-datastore.html
