@@ -130,4 +130,4 @@ Une fois la commande 4 exécutée, il reste une dernière commande à exécuter 
 1. VMWare ESXI 7 : https://www.vmware.com/be/products/esxi-and-esx.html
 2. ISO de CentOS (netinstall): http://centos.cu.be/7.9.2009/isos/x86_64/
 3. VMWare workstation player 16: https://www.vmware.com/be/products/workstation-player/workstation-player-evaluation.html
-4. https://www.ubackup.com/enterprise-backup/failed-to-expand-vmfs-datastore.html
+4. Increase size of datastore: https://www.ubackup.com/enterprise-backup/failed-to-expand-vmfs-datastore.html
