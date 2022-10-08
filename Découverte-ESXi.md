@@ -2,38 +2,37 @@
 
 Pour commencer, il faut se rendre sur le site web de VMWare ESKi [[1]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibligraphie) pour télécharger l'iso d'installation.
 
-Ensuite, lancer VMWare
-Sélectionnez "Create a New Virtual Machine"
+Ensuite, lancer VMWare et sélectionner "Create a New Virtual Machine"
 
 ![image](https://user-images.githubusercontent.com/91373823/194567755-19712545-28d9-4d49-96bd-5d821dd3e1ab.png)
 
-Sélectionnez l'image iso que vous venez de télécharger
+Sélectionner l'image iso que vous venez de télécharger.
 
 ![image](https://user-images.githubusercontent.com/91373823/194567825-d42a716c-f791-4c57-8803-6788a48c759e.png)
 
-Donner un nom à votre machine virtuel
+Donner un nom à votre machine virtuelle
 
-Choisissez une taille adéquate pour ESXi (recommandé de mettre minimum 175/190GB afin que nous aurons assez d'espace disque pour toutes les VMs que nous allons utiliser).
+Choisissez une taille adéquate pour ESXi (noux vous recommendons de mettre minimum 190GB afin d'avoir assez de place pour stocker les trois vms que nous allons utiliser).
 
-![image](https://user-images.githubusercontent.com/91373823/194567871-28f8c8a9-17a3-4079-90e3-533959e1c89a.png)
+![image](https://user-images.githubusercontent.com/71372371/194713145-43b6f6d0-5e80-4823-97fb-ecf4a968bbc0.png)
 
-Une fois que la VM à été créer, sélectionner la parmis la liste des VMs et démarrer là.
+Une fois que la VM à été créée, sélectionner-la parmis la liste des VMs et démarrer-la.
 
 ![image](https://user-images.githubusercontent.com/91373823/194568293-a08649e0-1370-44d1-a410-e75b50c61824.png)
 
---> :warning: Si vous rencontrez des des erreurs lors du lancement de celle-ci, réferrer vous à la section [Troubleshooting](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#troubleshooting).
+--> :warning: Si vous rencontrez des erreurs lors du lancement de celle-ci, réferrer vous à la section [Troubleshooting](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#troubleshooting).
 
 Suiver la procédure d'installation en appuyant sur Enter.
 
 ![image](https://user-images.githubusercontent.com/91373823/194569507-3a3a2679-3854-458d-a266-db113861e66f.png)
 
-Accepter également les condition d'utilisation du logiciel en appuyant sur F11.
+Accepter également les condition d'utilisation du logiciel en appuyant sur F11 (Fn + f11 sur certaines machines).
 
-Sélectionner le disque sur lequel vous voulez que l'installation soient faite.
+Sélectionner le disque sur lequel vous voulez que l'installation soit faite.
 
 ![image](https://user-images.githubusercontent.com/91373823/194570142-1b43e484-68e2-4d84-8bbf-00bf5808c037.png)
 
-Ensuite, choisisser le clavier "Belgium" si vous avez un clivier AZERTY pour ne pas rencontrer de problème ultérieurement.
+Ensuite, choisisser le clavier "Belgium" si vous avez un clavier AZERTY pour ne pas rencontrer de problème ultérieurement lors de la saisie.
 
 ![image](https://user-images.githubusercontent.com/91373823/194570591-54786b7b-42e7-44c5-bddb-93b35154de8b.png)
 
@@ -41,25 +40,25 @@ Patienter durant l'installation
 
 ![image](https://user-images.githubusercontent.com/91373823/194571269-34ba4f68-a2ab-4ead-9212-3277597dcb44.png)
 
-Appuyer sur "Reboot ..."
+Appuyer sur Enter pour "Reboot"
 
 ![image](https://user-images.githubusercontent.com/91373823/194571654-7d9babfb-51c5-45a6-8859-8b58452ae25c.png)
 
-Connecter vous sur l'adresse mentionner.
+Connectez-vous sur l'adresse mentionnée.
 
 ![image](https://user-images.githubusercontent.com/91373823/194572536-0b453da1-8c38-4bfc-b0d3-5c84d30c9311.png)
 
-Il est probable que lorsque vous ouvrer la page dans votre navigateur, celui-ci vous indique que la connexion n'est pas privé ! Cependant, accépter quand-même et continuer sur le site qui est marqué comme dangereux.
+Il est probable que lorsque vous ouvrez la page dans votre navigateur, celle-ci vous indique que la connexion n'est pas privé ! Cependant, accepter quand-même et continuer sur le site qui est marqué comme dangereux.
 
 ![image](https://user-images.githubusercontent.com/91373823/194573109-c8ac5617-5c23-4cd7-bef4-7997105ca0ea.png)
 
-Authentifier vous à l'aide du nom d'utilisateur qui est par défaut "root" et le mot de passe que vous avez préciser lors de l'installtion.
+Authentifiez-vous à l'aide du nom d'utilisateur qui est par défaut "root" et du mot de passe que vous avez précisé lors de l'installation.
 
 Cliquer sur sur "Créer/Enregistrer une VM", ensuite "créer une machine vituelle" et enfin cliquer sur "suivant".
 
 ![image](https://user-images.githubusercontent.com/91373823/194575082-dc0e5736-3e90-4d61-a1ac-a1c7f0edf0f9.png)
 
-Si vous n'avez pas assez de place pour installer toutes les machine, vous devez augmenter la taille de votre Data Store, aller vous amuser dans la partie Toubleshooting [[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie).
+Si vous n'avez pas assez de place pour installer toutes les machines, vous devez augmenter la taille de votre Data Store. Si c'est le cas, aller vous amuser dans la partie Toubleshooting [[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie).
 
 Ensuite, nommer et choisisser un OS invité.
 
@@ -83,7 +82,14 @@ Faîtes de même pour les 3 machines.
 ![image](https://user-images.githubusercontent.com/91373823/194602141-e0877ea6-ad2f-4422-837d-da38d40236ea.png)
 ![image](https://user-images.githubusercontent.com/91373823/194602353-82f8cd9b-49b0-4d07-8c22-2bb4f651db7f.png)
 
+## Mise en réseaux des vm centos:
 
+Maintenant que nos trois vm centos sont crées et initialisées, on peut les mettres en réseaux.
+
+Pour cela, on va créer des groupes de port: 
+
+- Un groupe de port nommé "serverNetwork" pour la vm client.
+- Un groupe de port nommé "clientNetwork" pour la vm serveur.
 
 
 
@@ -91,9 +97,8 @@ Faîtes de même pour les 3 machines.
 
 ### Problème au lancement de la vm ESXI:
 
-Dans la pluspart des cas, désactiver l'hyperviseur Windows résous les problèmes de virtualisation au lancement de la VM.
-Pour le désactiver, lancer une ligne de commande powerShell en temps qu'administrateur et entrer la commande "bcdedit /set hypervisorlaunchtype off".
-
+Dans la pluspart des cas, désactiver l'hyperviseur Windows résous les problèmes de virtualisation au lancement des VMs.
+Pour le désactiver, lancer une ligne de commande powerShell en **temps qu'administrateur** et entrer la commande ``bcdedit /set hypervisorlaunchtype off``.
 
 ### Augmenter la taille du datastore [[4]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie):
 
@@ -110,35 +115,38 @@ Sélectioner ensuite "développer une extension de banque de données VMFS" puis
 Pour finir sélectionner la partie VMFS sur le schéma de gauche et augmenter la taille de cette section en glissant le curseur vers la droite.
 Il suffit juste de cliquer sur terminer pour augmenter la taille de votre dataStore.
 
-*Malheureusement cela ne fonctionne pas dans la majorité des cas. Mais pas d'inquiétude, vous pouvez toujours vous référer à la partie "ligne de commande(ssh)".*
+*Malheureusement cela ne fonctionne pas dans la majorité des cas. Mais pas d'inquiétude, vous pouvez toujours vous référez à la partie "ligne de commande(ssh)".*
 
 
 2. **Ligne de commande (SSH)**: 
 
-Pour augmenter la taille du dataStore via la ligne de commande, il faut d'abord activé ssh sur ESXI.
+Pour augmenter la taille du dataStore via la ligne de commande, il faut d'abord activer ssh sur ESXI. 
+
+Vous avez pour cela deux possibilités:
 
 1 - La première manière est de vous rendre dans la partie hôte du navigateur et de cliquer sur gérer.
 Ensuite sélectionner TSM-SSH dans les services et cliquer sur démarrer.
 
 2 - Dans vmware (ESXI), aller dans les paramètre, dans la section "Troubleshooting Options" et activer le ssh.
 
-Maintenant que le ssh est activé, nous allons nous connecter à notre machine ESXi avec putty. Il vous suffit d'utiliser la même adresse ip que celle utilisée dans le navigateur.
+Maintenant que le ssh est activé, nous allons nous connecter à notre machine ESXi avec putty. 
+Il vous suffit d'utiliser la même adresse ip que celle utilisée dans le navigateur.
 Une fois l'adresse ip précisée, une ligne de commande s'ouvre et vous demande un user et un password; entrer root et le mot de passe que vous avez définit dans ESXI.
 
 Une fois la connexion établie, il va falloir encoder toute une série de commandes. 
 
 Notter que le "DeviceName" correspond au nom du dataStore (qui est unique) qui est trouvable dans les paramètres de ce dernier dans le navigateur.
 
-1. Exécuter la commande {partedUtil getptbl "/vmfs/devices/disks/DeviceName"} qui permet d'afficher les différentes partitions sur le disque (datastore).
+1. Exécuter la commande ``partedUtil getptbl "/vmfs/devices/disks/DeviceName"`` qui permet d'afficher les différentes partitions sur le disque (datastore).
 Notter bien que la partition à augmenter est la numéro 8 dans la prupart des cas. Notter également son numéro de début de secteur car nous l'utiliserons plus tard.
 
-2. Exécuter la commande {partedUtil fixGpt "/vmfs/devices/disks/DeviceName"}. Cette dernière permet de s'assurer qu'il n'y a pas de problème de partition dans le dataStore.
+2. Exécuter la commande ``partedUtil fixGpt "/vmfs/devices/disks/DeviceName"``. Cette dernière permet de s'assurer qu'il n'y a pas de problème de partition dans le dataStore.
 
-3. Exécuter la commande {partedUtil getUsableSectors "/vmfs/devices/disks/DeviceName"} pour trouver le numéro de fin de secteur qui devra également être utilisé plus tard.
+3. Exécuter la commande ``partedUtil getUsableSectors "/vmfs/devices/disks/DeviceName"`` pour trouver le numéro de fin de secteur qui devra également être utilisé plus tard.
 
-4. Exécuter la commande {partedUtil resize "/vmfs/devices/disks/DeviceName" 8 NewStartSector NewEndSector} où NewStartSector viens de la commande 1 et NewEndSector de la commande 3.
+4. Exécuter la commande ``partedUtil resize "/vmfs/devices/disks/DeviceName" 8 NewStartSector NewEndSector`` où NewStartSector viens de la commande 1 et NewEndSector de la commande 3.
 
-Une fois la commande 4 exécutée, il reste une dernière commande à exécuter pour augmenter la taille du file systeme du VMFS: {vmkfstools --growfs "/vmfs/devices/disks/DeviceName:PartitionNumber" "/vmfs/devices/disks/DeviceName:PartitionNumber"}.
+Une fois la commande 4 exécutée, il reste une dernière commande à exécuter pour augmenter la taille du file systeme du VMFS: ``vmkfstools --growfs "/vmfs/devices/disks/DeviceName:PartitionNumber" "/vmfs/devices/disks/DeviceName:PartitionNumber"``.
 
 ## Bibliographie:
 
