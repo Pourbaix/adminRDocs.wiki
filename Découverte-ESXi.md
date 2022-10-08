@@ -91,6 +91,7 @@ Pour cela, on va créer des groupes de port:
 - Un groupe de port nommé "serverNetwork" pour la vm client.
 - Un groupe de port nommé "clientNetwork" pour la vm serveur.
 
+Pour créer ces deux groupports il faut aller dans 
 
 
 ## Troubleshooting:
