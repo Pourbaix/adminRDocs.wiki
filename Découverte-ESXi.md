@@ -76,25 +76,31 @@ A l'aide du nom d'utilisateur et du mot de passe que vous aviez précisé lors d
 1. Cliquer sur sur **Créer/Enregistrer une VM**, ensuite **créer une machine vituelle** et enfin cliquer sur **suivant**.
 
 ![image](https://user-images.githubusercontent.com/91373823/194575082-dc0e5736-3e90-4d61-a1ac-a1c7f0edf0f9.png)
-Il est probable que l'ESXI vous indique que vous n'aviez pas asser d'espace pour installer toutes les machines, vous devez donc augmenter la taille de votre Data Store. Nous vous recommendons cet article[[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie) qui détaille avec précision comment régler ce problème .
 
-Ensuite, nommer et choisisser un OS invité.
+2. Nommer et choisisser un OS invité.
 
 ![image](https://user-images.githubusercontent.com/91373823/194582776-bd54aaf0-1308-464e-804d-b988264c34c4.png)
 
-Cliquer sur "Mettre sous tension"
+3. Choisissez la taille de votre VM
+
+![image](https://user-images.githubusercontent.com/74672498/194746069-cbfecf68-9e5f-4204-b370-55adaee0eb4b.png)
+
+*⚠️ Il est probable que l'ESXI vous indique que vous n'aviez pas assez d'espace pour installer toutes les machines, vous devez donc augmenter la taille de votre Data Store. Nous vous recommendons cet article[[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie) qui détaille avec précision comment régler ce problème*.
+
+4. Cliquer sur **Mettre sous tension**
 
 ![image](https://user-images.githubusercontent.com/91373823/194599966-13cb7fe6-6d3d-4c2e-b3ee-177dcfd10f2f.png)
 
-Faîtes de même pour les 3 machines.
+5. Faites de même pour les 3 machines.
 
+### Lancement CentOS
 
-# Installation CentOS
+* Choisissez la langue et le clavier
 
-### Choisisser la langue et le clavier
 ![image](https://user-images.githubusercontent.com/91373823/194601432-a1c0cecc-275c-4855-b7c5-ea9f2e782f4f.png)
 
-### Choisisser le disque sur lequel l'OS serait installé et installé-le !
+* Choisisser le disque sur lequel l'OS doit être installé!
+
 ![image](https://user-images.githubusercontent.com/91373823/194601825-d4ddd38d-ae65-4441-a37b-8ef782569031.png)
 ![image](https://user-images.githubusercontent.com/91373823/194601991-1b710312-4c39-4a32-95e7-eb7920f319fd.png)
 ![image](https://user-images.githubusercontent.com/91373823/194602141-e0877ea6-ad2f-4422-837d-da38d40236ea.png)
@@ -116,8 +122,8 @@ Pour créer ces deux groupports il faut aller dans
 
 ### Problème au lancement de la vm ESXI:
 
-Dans la pluspart des cas, désactiver l'hyperviseur Windows résous les problèmes de virtualisation au lancement des VMs.
-Pour le désactiver, lancer une ligne de commande powerShell en **temps qu'administrateur** et entrer la commande ``bcdedit /set hypervisorlaunchtype off``.
+Dans la plupart des cas, désactiver l'hyperviseur Windows résout les problèmes de virtualisation au lancement des VMs.
+Pour le désactiver, lancez votre powerShell en **temps qu'administrateur** et entrer la commande ``bcdedit /set hypervisorlaunchtype off``.
 
 ### Augmenter la taille du datastore [[4]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie):
 
