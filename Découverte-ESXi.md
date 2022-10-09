@@ -69,7 +69,9 @@ Vous serez invité à un instant à entrer votre nom d'utilisateur et le mot de 
 * Authentifiez-vous 
 A l'aide du nom d'utilisateur et du mot de passe que vous aviez précisé lors de l'installation.
 
-## II. Installation des client et serveur centos
+## II. Installation du client, du serveur et du routeur centos
+
+Cette étape consiste juste à installer 03 machines Centos 7 sur votre ESXI. Suivez donc la procédure décrite ci-dessous et répétez la 03 fois.
 
 ### Installation de centos sur ESXI
 
@@ -85,7 +87,7 @@ A l'aide du nom d'utilisateur et du mot de passe que vous aviez précisé lors d
 
 ![image](https://user-images.githubusercontent.com/74672498/194746069-cbfecf68-9e5f-4204-b370-55adaee0eb4b.png)
 
-*⚠️ Il est probable que l'ESXI vous indique que vous n'aviez pas assez d'espace pour installer toutes les machines, vous devez donc augmenter la taille de votre Data Store. Nous vous recommendons cet article[[2]](https://github.com/Pourbaix/adminRDocs/wiki/decouverte-ESXi/_edit#bibliographie) qui détaille avec précision comment régler ce problème*.
+*⚠️ Il est probable que l'ESXI vous indique que vous n'aviez pas assez d'espace pour installer toutes les machines, vous devez donc augmenter la taille de votre Data Store. Nous vous recommendons cet article[[4]](https://github.com/Pourbaix/adminRDocs/wiki/D%C3%A9couverte-ESXi#augmenter-la-taille-du-datastore-4) qui détaille avec précision comment régler ce problème*.
 
 4. Cliquer sur **Mettre sous tension**
 
@@ -106,7 +108,7 @@ A l'aide du nom d'utilisateur et du mot de passe que vous aviez précisé lors d
 ![image](https://user-images.githubusercontent.com/91373823/194602141-e0877ea6-ad2f-4422-837d-da38d40236ea.png)
 ![image](https://user-images.githubusercontent.com/91373823/194602353-82f8cd9b-49b0-4d07-8c22-2bb4f651db7f.png)
 
-## Mise en réseaux des vm centos:
+## III. Mise en réseaux des vm centos:
 
 Maintenant que nos trois vm centos sont crées et initialisées, on peut les mettres en réseaux.
 
@@ -115,7 +117,54 @@ Pour cela, on va créer des groupes de port:
 - Un groupe de port nommé "serverNetwork" pour la vm client.
 - Un groupe de port nommé "clientNetwork" pour la vm serveur.
 
-Pour créer ces deux groupports il faut aller dans 
+### Création des VSwitch
+
+* Créer une Vswitch sur votre ESXI 
+
+Afin de stocker vos groupes de ports (VLans), nous allons créer un vswitch dans la partie networking sur votre ESXI
+
+![image](https://user-images.githubusercontent.com/74672498/194753646-3517d46c-e3b1-4293-bc16-62e81d68727a.png)
+
+
+* Créez vos groupes de port
+
+Pour créer les deux groupes de port(client et serveur) allez dans la partie Ports group sur networking 
+
+![image](https://user-images.githubusercontent.com/74672498/194753888-953015ab-9576-46d7-b8c9-9d595a909a0a.png)
+
+
+> * Choisissez un nom à votre port groupe vous pouvez l'appeler client et server, 
+> * Incrementez à chaque fois le VLAN ID pour les 02 ports
+> * Mettez les dans le Vswitch que vous avez creez précedement
+
+![image](https://user-images.githubusercontent.com/74672498/194754081-45a9f862-e735-46e9-884b-45d03b8860c9.png)
+![image](https://user-images.githubusercontent.com/74672498/194754102-9c3dabf7-907c-47e4-aeb7-a3263cc69516.png)
+
+* Activez le routage sur une des machines virtuelles 
+
+> Sur la troisième machine qui vous servira de routeur nous allons activer le routage ipv4:
+
+1. editez le fichier /etc/sysctl.conf dans cette vm
+```
+vi /etc/sysctl.conf
+```
+
+2. Rajoutez la ligne suivante dans le fichier et enregistrer le (:wq sur vi)
+
+```
+net.ipv4.ip_forward = 1
+```
+3. Vérifier la configuration avec la commande suivante
+
+```
+sysctl -p /etc/sysctl.conf
+```
+4. Redémarrer le service network
+
+```
+service network restart
+```
+ 
 
 
 ## Troubleshooting:
