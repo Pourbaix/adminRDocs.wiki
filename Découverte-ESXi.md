@@ -140,7 +140,15 @@ Pour créer les deux groupes de port(client et serveur) allez dans la partie Por
 ![image](https://user-images.githubusercontent.com/74672498/194754081-45a9f862-e735-46e9-884b-45d03b8860c9.png)
 ![image](https://user-images.githubusercontent.com/74672498/194754102-9c3dabf7-907c-47e4-aeb7-a3263cc69516.png)
 
-* Activez le routage sur une des machines virtuelles 
+* Activez le routage sur la machines virtuelles qui servira de routeur
+
+1. Configuration des adaptateurs réseaux
+Commencez par mettre cette machine virtuelle dans le même vlan que votre virtual network pour qu'il ait un accès à internet.
+*Remarque : Votre routeur doit se trouvez dans les 03 vlans (le client et le serveur créee précédemment et le vlan 0 pour avoir une connectivité)*
+
+Pour ce faire editer les paramètres de votre vm routeur et ajoutez 02 autres adaptateurs internet comme sur l'image ci-dessous
+
+![image](https://user-images.githubusercontent.com/74672498/195063638-d186db4a-bce4-4117-826b-eee06f3609d1.png)
 
 > Sur la troisième machine qui vous servira de routeur nous allons activer le routage ipv4:
 
@@ -165,6 +173,140 @@ sysctl -p /etc/sysctl.conf
 service network restart
 ```
  
+### Configuration de l'adressage dans le routeur
+
+Lancez votre vm routeur et lancez la commande suivante pour editer les paramètres réseaux
+```
+sudo nmtui
+```
+puis suivez les étapes suivantes
+
+1. Modifiez une connexion
+
+2. Choisissez une connexion et configurer votre réseau
+
+> Pour ens192
+
+C'est le réseau de votre premier adaptateur ( dans notre cas client) on configurera donc l'adressage pour ce réseau en 192.168.10.0/24
+
+![image](https://user-images.githubusercontent.com/74672498/195064776-6c3cc289-e5da-44cc-a59c-7f6c443d9d9d.png)
+
+> pour ens224
+
+C'est le réseau de votre second adaptateur (dans notre cas serveur) on configurera donc l'adressage pour ce réseau en 192.168.20.0/24
+
+![image](https://user-images.githubusercontent.com/74672498/195065429-36eecb35-5706-4f16-94b5-17a35353d930.png)
+
+> Pour ens256
+
+C'est le réseau de votre 3eme adaptateur (dans notre cas vm network) c'est lui qui va permettre la connexion vers internet. Laissez le en automatique
+
+![image](https://user-images.githubusercontent.com/74672498/195066017-a1649271-7df0-427d-9a35-60eb69aee7e0.png)
+
+redémarrez votre routeur et vérifiez si les adressages ip sont correcte grâce à la commande 
+
+```
+ip a
+```
+
+Normalement vous devriez avoir un adressage comme sur l'image suivante 
+
+
+![image](https://user-images.githubusercontent.com/74672498/195067102-a0a98923-a047-4375-9d84-bc732dc09758.png)
+
+### Configuration du routeur en tant que dhcp
+
+C'est le routeur qui s'occupera de distribuer les adresses ip au machine qui sont dans le vlan client et serveur. Pour celà nous allons configuration un service dhcp sur la vm routeur.
+
+1. Télécharger le service dhcp sur votre routeur
+```
+sudo yum install dhcp
+```
+
+*Remarque : Acceptez toutes les indications demandées en entrant : y*
+
+2. Editez le fichier dhcpd.conf
+```
+sudo vi /etc/dhcp/dhcpd.conf
+```
+
+Appuyer sur i pour entrer en mode edition et rajoutez les lignes suivantes dans votre fichier dhcpd.conf afin de configurer le réseau
+
+```
+default-lease-time 600;
+max-lease-time 7200;
+ddns-update-style none;
+authoritative;
+
+subnet 192.168.10.0 netmask 255.255.255.0 {
+range 192.168.50.10 192.168.10.100;
+option routers 192.168.10.1;
+option subnet-mask 255.255.255.0;
+option domain-name-servers 8.8.8.8;
+}
+
+subnet 192.168.20.0 netmask 255.255.255.0 {
+range 192.168.20.10 192.168.20.100;
+option routers 192.168.20.1;
+option subnet-mask 255.255.255.0;
+option domain-name-servers 8.8.8.8;
+}
+```
+
+Appuyez sur **esc** pour quittez le mode edition et les touches **:wq** pour enregistrer et sortir de votre fichier
+
+3. Redémarrez le service dhcpd
+
+```
+systemctl restart dhcpd
+systemctl status dhcpd
+```
+
+4. Configurer un pare-feu afin d'autoriser les ports dhcp à être accessible depuis le réseau extérieur
+
+``` bash
+sudo firewall-cmd --add-service = dhcp --permanent
+
+# Activez le masquage
+sudo firewall-cmd --add-masquerade --permanent
+
+# Mettez à jour les règles
+sudo firewall-cmd --reload
+```
+
+5. Testez si votre client et serveur on bien recu une adresse ip du routeur. Entrez la commande ip a sur le client et le serveur 
+
+> client 
+
+![image](https://user-images.githubusercontent.com/74672498/195069922-d1b2fd6f-9173-4883-a9be-21cb33381a08.png)
+
+> serveur
+
+![image](https://user-images.githubusercontent.com/74672498/195070204-117a1c41-14c0-412b-9db8-f485c7950ca1.png)
+
+6. Testez la connectivité entre le client et le serveur : 
+
+Allez sur la machine du client et entrez la commande suivante
+```
+ping 192.168.20.10
+```
+
+Vous devrez avoir une vue comme ce ci
+![image](https://user-images.githubusercontent.com/74672498/195070529-5e8d253a-d5bb-44a8-a467-464a6a89b6be.png)
+
+### Configurez votre page web
+
+Maintenant que votre serveur est accessible depuis le client il ne reste qu'à configurez votre page web. sur votre serveur lancez la commande
+```
+sudo yum install apache2 
+systemctl start apache2
+```
+
+Testez maintenant votre page web
+```
+links 192.168.20.10
+```
+
 
 
 ## Troubleshooting:
