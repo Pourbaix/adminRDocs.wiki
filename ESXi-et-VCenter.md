@@ -1,1 +1,57 @@
 # Découverte de VCenter avec installation de machines virtuelles ESXi.
+
+## 1. Se connecter à OpenVPN:
+
+Pour avoir accès à Vcenter et au datacenter, nous devons nous connecter à OpenVPN avec un identifiant et un mot de passe:
+
+![image](https://user-images.githubusercontent.com/71372371/195975877-2f7467f1-9e7d-4ebb-b163-933355cb0865.png)
+
+Une fois la connexion établie nous pouvons nous rendre sur la page  "https://vcenter.ephec-ti.lab" pour commencer la découverte de VCenter.
+
+## 2. Création des VMs dans VCenter:
+
+Nous allons maintenant créer 2 VMs ESXi.
+
+Pour cela cliquer sur DCstu et sur nouvelle machine virtuelle:
+
+![image](https://user-images.githubusercontent.com/71372371/195976012-9d509472-0ecf-400c-91ad-56fd3f6e1a54.png)
+
+Nous allons ensuite paramétrer cette nouvelle machine:
+
+- Commencer par choisir l'option créer une machine virtuelle et cliquer sur suivant:
+
+![image](https://user-images.githubusercontent.com/71372371/195976264-ca515128-2bc5-4967-9c60-18eacaa795ec.png)
+
+
+- Puis, nommé la et choisisser l'emplacement Students qui se trouve dans Labo Stu:
+
+![image](https://user-images.githubusercontent.com/71372371/195976273-ee0ed1a6-3459-45f9-9a4f-a37d18ad095b.png)
+
+
+- Ensuite, choisisser la ressource de calcul pour la nouvelle VM. Dans ce cas si, nous pouvons choisir n'importe quel machine dans Infra Stu.
+
+![image](https://user-images.githubusercontent.com/71372371/195976364-a31925ef-cbf6-414e-a8e6-233e2b7a8d33.png)
+
+
+- Continuons en choisissant l'espace de stockage pour notre VM. Nous allons ici choisir l'espace "vsanDatastore":
+
+![image](https://user-images.githubusercontent.com/71372371/195976555-ade877f1-72ba-4a58-8848-1f740a20b64c.png)
+
+- Ensuite on choisi la compatibilité "ESXi 7.0 ou ultérieur":
+
+![image](https://user-images.githubusercontent.com/71372371/195976604-e7cfb48e-0deb-4534-8cdd-3eb1e6c44ad7.png)
+
+- Maintenant il va falloir choisir l'OS de la machine virtuelle que nous somme en train de créer. Pour cela rendez-vous dans la catégorie "Autre", puis choisisser la version du système "ESXi 7.0 ou ultérieur".
+
+![image](https://user-images.githubusercontent.com/71372371/195976675-46cfdb8a-d898-42b8-bf74-38a2bec72a34.png)
+
+- Poursuivons avec la sélection du matériel virtuel de la nouvelle VM. Choisisser 4 Coeur et 4Go de mémoire. Attention, il faut bien cocher la box "connecter" à coté du champ lecteur CD/DVD.
+
+![image](https://user-images.githubusercontent.com/71372371/195976860-ba540e6c-a341-4fab-bc1e-f2be22dfbd29.png)
+
+
+- Il faut également, toujours dans la section 7, choisir l'ISO en sélectionnant "Fichier ISO banque de données" pour le champ lecteur CD/DVD. Une fenêtre va ensuite s'ouvrir et vous devez vous rendre dans vsanDatastore puis dans ISO et sélectionner l'iso "VMWare VMVisor Installer".
+
+![image](https://user-images.githubusercontent.com/71372371/195976926-ffcaa801-77fd-4165-9984-985d3f46dca6.png)
+
+![image](https://user-images.githubusercontent.com/71372371/195976936-55de4e13-8cd3-43c3-865c-0809f9ea990b.png)
