@@ -55,3 +55,19 @@ Nous allons ensuite paramétrer cette nouvelle machine:
 ![image](https://user-images.githubusercontent.com/71372371/195976926-ffcaa801-77fd-4165-9984-985d3f46dca6.png)
 
 ![image](https://user-images.githubusercontent.com/71372371/195976936-55de4e13-8cd3-43c3-865c-0809f9ea990b.png)
+
+![admin2](https://user-images.githubusercontent.com/71372371/197778643-a55187d5-0621-4f12-acdc-ba249701ed5e.PNG)
+
+![admin1](https://user-images.githubusercontent.com/71372371/197778634-56fe175a-b892-4d15-849b-4d4ba362f343.PNG)
+
+![admin3](https://user-images.githubusercontent.com/71372371/197778671-e06a25c6-3a13-4a39-8d94-4deb40381e36.PNG)
+
+![admin4](https://user-images.githubusercontent.com/71372371/197778687-0a123d3c-68ee-46fc-b068-1f21f74e3b91.PNG)
+
+
+
+
+
+
+
+
