@@ -83,7 +83,16 @@ Une fois l'adresse attribuée on peut ajouter les machine au cluster:
 ![admin8](https://user-images.githubusercontent.com/71372371/197790635-66f28305-d921-4316-98bf-c8095adccb53.PNG)
 
 
+## Questions:
 
+- Quelle est la différence entre le clone de machines et les templates dans vcenter?
+Pourquoi les templates n'ont pas été utilisé dans ce cas
+
+
+
+
+- Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux
+fonctions dépendent de vMotion, de quoi s'agit il?
 
 
 
