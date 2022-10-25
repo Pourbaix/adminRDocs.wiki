@@ -88,7 +88,8 @@ Une fois l'adresse attribuée on peut ajouter les machine au cluster:
 - Quelle est la différence entre le clone de machines et les templates dans vcenter?
 Pourquoi les templates n'ont pas été utilisé dans ce cas
 
-
+Le template agit comme une image de référence pour une machine virtuelle avec les configurations prédéfinies selon les normes de votre organisation.
+Le clonage d'une machine virtuelle crée une copie exacte de la machine virtuelle avec la même configuration et le logiciel installé sans effectuer de paramètres supplémentaires.
 
 
 - Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux
