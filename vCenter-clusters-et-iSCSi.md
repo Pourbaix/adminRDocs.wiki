@@ -186,3 +186,156 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 ![image](https://user-images.githubusercontent.com/74672498/201523399-d9b3c8d4-88b3-4ff9-8e78-aa5405660525.png)
 
 </details>
+
+- Vérifiez si les devices apparaissent dans la partie **device** sinon veuillez à rescanner les adaptateurs
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201540246-be608ce1-ddef-4e7a-a6f9-e35c98db1899.png)
+
+</details>
+
+## 3. Créez et configurez un nouveau datastore
+
+> Créez votre nouveau datastore dans la partie storage
+
+<details>
+<summary>Faite un clic droit sur votre hôte et choisissez <b>Storage</b> puis <b>Nouveau Datastore<b></summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201540771-6cf13adf-4292-42b5-bb41-8ddc1180f648.png)
+
+</details>
+
+> Configurez votre Datastore
+
+<details>
+<summary>Choisissez <b> VMFS </b>comme type de votre datastore</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201540940-93743559-3ac4-4b27-a1fa-7d60874afcc1.png)
+
+</details>
+
+<details>
+<summary> Choisissez votre <b>Lun ID</b> qui a été crée dans le TrueNAS</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201540960-60f8377a-9680-4c2c-8118-2c5f88e59423.png)
+
+</details>
+
+<details>
+<summary> Gardez les options suivantes par défaut : La version de VMFS, et les partitions de configuration du datastore</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201541343-c24bf697-b32c-413b-84d0-cc59b6ffc5e7.png)
+
+![image](https://user-images.githubusercontent.com/74672498/201541385-54ae6d9e-f9a2-4c4f-8283-4169324500b5.png)
+
+![image](https://user-images.githubusercontent.com/74672498/201541427-5ed6d65d-f4aa-4156-99cc-4eea3aa2cd2e.png)
+
+</details>
+
+## 3. Configurez vMotion sur vos hôtes
+
+vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dans le même datacenter virtuel
+
+- Allez dans la partie **configure** et faites **Editez** sur le VMkernel Adaptater qui est présent comme indiquez dans l'illustration
+
+<details>
+<summary> Choisissez votre <b>Lun ID</b> qui a été crée dans le TrueNAS</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201541998-f4c8209d-3acd-4b21-b780-db658d261695.png)
+
+</details>
+
+- Cochez la case vMotion dans le menu proposé
+<details>
+<summary> Choisissez votre <b>Lun ID</b> qui a été crée dans le TrueNAS</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201542084-288ce383-7799-4485-be20-aa59f2393c9e.png)
+
+</details>
+
+# V. Configurez une machine virtuelle dans l'hôte configuré
+
+## 1. Créez une machine virtuelle sur un de vos hôtes 
+
+> Dimensionnez et créez vptre machine virtuelle dans votre hôte
+ 
+<details>
+<summary>Faites un clic droit sur votre hôte et choisissez creez une nouvelle machine virtuelle</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201542500-ade6de67-9652-4ebf-93b8-51297ba3129e.png)
+
+</details>
+
+<details>
+<summary> Choisissez le dossier dans lequel votre datastore se trouve comme indiqué dans l'illustration </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543347-819e1134-91d2-4ce6-9ee4-9e68a78140f6.png)
+
+</details>
+<details>
+<summary> Choisissez le dossier dans lequel votre datastore se trouve comme indiqué dans l'illustration </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543347-819e1134-91d2-4ce6-9ee4-9e68a78140f6.png)
+
+</details>
+
+<details>
+<summary> Choisissez le dossier dans lequel votre datastore se trouve comme indiqué dans l'illustration </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543347-819e1134-91d2-4ce6-9ee4-9e68a78140f6.png)
+
+<details>
+<summary>Sélectionnez votre datastore </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543451-f4fb77f7-52b7-4059-9168-9d4db89752a8.png)
+
+</details>
+<details>
+<summary>Sélectionnez votre le Datastore général datastore </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543547-88532706-410c-4fe0-aa9c-cf246327edd8.png)
+
+</details>
+<details>
+<summary>Choisissez votre os pour créez la machine virtuelle </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543662-332e9be5-d14c-49a8-8b1d-1f96a6e0da89.png)
+
+</details>
+
+<details>
+<summary>Sélectionnez l'iso dans le dossier ISO au niveau de votre datastore comme indiqué</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201543995-48faab3a-ad15-4961-883b-521ed8aa7aee.png)
+
+</details>
+
+## 1. Migrez votre machine vers l'hôte 
+
+<details>
+<summary> Faites un clic droit sur votre hôte et choisissez **Migrer** </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201544170-b2d2eb28-df12-4ce1-adfc-cd4bc067c8df.png)
+
+</details>
+
+<details>
+<summary> Sélectionnez <b>Change compute resource only</b>  </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201544402-29cfb865-f6ce-462c-8b58-91aeccc6d7a1.png)
+
+</details>
+
+<details>
+<summary>Choisissez votre datastore dans la partie compute ressource  </summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201544608-cea5cd70-f2a9-4a56-86b4-77284b60da04.png)
+
+</details>
+<details>
+<summary>Gardez les options suivantes par défaut comme indiqué sur les illustrations</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201544671-2c8ab66d-170c-41e4-81ed-85a5571bae6c.png)
+
+</details>
