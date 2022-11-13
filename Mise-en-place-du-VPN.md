@@ -12,11 +12,10 @@ Faite un clique droit sur l'icône d'openvpn dans la barre des tâche et choisis
 
 ![image](https://user-images.githubusercontent.com/74672498/201513165-105af4e6-6918-4c67-9848-07c4844bda24.png)
 
-- Lorsque vous lancez OpenVPN vous allez vous retrouvez cette fenêtre 
+- Lorsque vous allez essayer de vous connecter à OpenVPN vous allez vous retrouvez sur cette fenêtre. Entrez les informations d'identification fourni par votre professeur 
 
 ![image](https://user-images.githubusercontent.com/74672498/201512957-114ece44-0701-4592-a5ea-bc7e5b21f87e.png)
 
-- Entrez les informations d'identification fourni par votre professeur
 
 ## Bibliographie
 
