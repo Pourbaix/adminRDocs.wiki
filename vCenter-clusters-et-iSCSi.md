@@ -19,7 +19,7 @@ Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et con
 
 </details>
 
-# I. Création de votre volume
+# II. Création de votre volume
 
 ## 1. Ajoutez un nouveau Zvol
 
@@ -43,7 +43,7 @@ Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez
 
 </details>
 
-# II. Configurer et lier vos paramètre d'authentification CHAP
+# III. Configurer et lier vos paramètre d'authentification CHAP
 
 CHAP est une méthode d'authentification qui va permettre l'authentification des machines clientes qui pourront utiliser le protocole iSCSI
 
@@ -91,7 +91,7 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 
 </details>
 
-# II. Lier votre volume au paramètre d'authentification
+# IV. Lier votre volume au paramètre d'authentification
 
 ## 1. Partager votre volume Zvol 
 
@@ -133,5 +133,56 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 <summary>Illustration</summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201518807-457caf35-3258-4883-a8d9-883255f817f4.png)
+
+</details>
+
+Maintenant que nous avons terminer la configuration de notre Lun iSCSI dans l'interface du TrueNas, nous allons monter ce Lun dans l'ESX et configurer un datastore en utilisant ce nouveau Lun
+
+# V. Montez vos Lun dans chacun des hôtes de l'ESX 
+
+## 1. Connectez vous à l'interface web du vCenter
+
+Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#) et entrez les même informations d'authentification qu'on vous a fourni pour le VPN
+
+*Il est probable que lorsque vous ouvrez la page dans votre navigateur, celle-ci vous indique que la connexion n'est pas privé ! Cependant, accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/91373823/194573109-c8ac5617-5c23-4cd7-bef4-7997105ca0ea.png)
+
+</details>
+
+## 2. Montez le Lun sur les hôtes
+
+> Ajouter un nouvel adaptateur iSCSI sur votre hôte comme indiquez dans l'illustration
+- Dans votre cluster choisissez l'hôte sur lequel vous voulez ajouter votre le Lun
+- Puis dans l'onglet **Configure** choisissez **Storage adaptater** et vous faites **ADD SOFTWARE ADAPTER** puis **Add iSCSI adapter** comme indiqué dans l'illustration
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201522078-30433dd8-d5fc-49e4-a9d1-f0d64a0e323e.png)
+
+</details>
+
+> Editer la méthode d'authentification de cette adaptateur
+-  Selectionner l'adaptateur iSCSI que vous venez d'ajouter et rendez vous dans l'onglet **Properties**
+- Editez la méthode d'authentification : choisissez Use unidirectional CHAP et entrez la combinaison usr/pwd configuré dans le TrueNas
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201522544-7266e35f-9a6e-40d8-9e4f-d3bc7eb72603.png)
+![image](https://user-images.githubusercontent.com/74672498/201522740-91c7b2bf-476f-4d9f-9ac9-5fc5a82276d3.png)
+
+</details>
+
+> Ajoutez le serveur TrueNAS à votre adaptateur
+-  Allez dans l'onglet **Dynamic discovery** 
+- Ajoutez les informations d'authentification dU serveur TrueNAS qui vous a été fourni
+
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/74672498/201523320-e7081c89-2344-4278-be6e-f9897939469d.png)
+![image](https://user-images.githubusercontent.com/74672498/201523399-d9b3c8d4-88b3-4ff9-8e78-aa5405660525.png)
 
 </details>
