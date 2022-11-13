@@ -2,11 +2,11 @@
 
 ## 1. Se connecter à OpenVPN:
 
-Pour avoir accès à Vcenter et au datacenter, nous devons nous connecter à OpenVPN avec un identifiant et un mot de passe:
+Pour avoir accès à Vcenter et au datacenter, nous devons nous connecter à OpenVPN vous pouvez retrouver la procédure d'installation du VPN [ici](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN):
 
 ![image](https://user-images.githubusercontent.com/71372371/195975877-2f7467f1-9e7d-4ebb-b163-933355cb0865.png)
 
-Une fois la connexion établie nous pouvons nous rendre sur la page  "https://vcenter.ephec-ti.lab" pour commencer la découverte de VCenter.
+Une fois la connexion établie nous pouvons nous rendre sur la page  "https://vcenter.ephec-ti.lab" pour commencer la découverte de VCenter et entrez les mêmes informations d'authentification qui sont sur votre VPN pour pouvoir acceder à Vcenter.
 
 ## 2. Création des VMs dans VCenter:
 
