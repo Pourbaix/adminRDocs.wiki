@@ -45,7 +45,7 @@ Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez
 
 # III. Configurez et liez vos paramètre d'authentification CHAP
 
-CHAP est une méthode d'authentification qui va permettre l'authentification des machines clientes qui pourront utiliser le protocole iSCSI
+CHAP une méthode d'authentification qui utilise un secret partagé et une authentification à trois voies pour déterminer si un système est autorisé à accéder au périphérique de stockage et pour confirmer périodiquement que la session n'a pas été piratée par un autre système. Dans iSCSI, l'initiateur (client) effectue l'authentification CHAP [[2]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie)
 
 ## 1. Créez un nouveau groupe d'authentification
 
@@ -66,7 +66,7 @@ CHAP est une méthode d'authentification qui va permettre l'authentification des
 
 </details>
 
-## 2. Liez les paramètres d'authentification a votre groupe
+## 2. Liez les paramètres d'authentification à votre groupe
 
 Le target va nous permettre de lier notre volume précedemment crée aux paramètres d'authentification CHAP
 
@@ -95,7 +95,7 @@ Le target va nous permettre de lier notre volume précedemment crée aux paramè
 
 ## 1. Partagez votre volume Zvol 
 
-- Allez dans l'onglet **Extends** toujours dans la partie Sharing comme indiquée dans l'illustration et ajoutez votre volume
+- Allez dans l'onglet **Extends** toujours dans la partie Sharing comme indiquée dans l'illustration et ajoutez votre volume. Tandis que les targets iSCSI fournissent un accès virtuel aux ressources sur le système TrueNAS. Les extends sont utilisées pour définir les ressources à partager avec les clients[[3]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie)
 
 <details>
 <summary>Illustration</summary>
@@ -128,7 +128,7 @@ Le target va nous permettre de lier notre volume précedemment crée aux paramè
 
 </details>
 
-- Liez maintenant votre target à votre extend crée précedemment comme indiqué dans l'illustration
+- Liez maintenant votre target à votre extend crée précedemment comme indiqué dans l'illustration . 
 <details>
 <summary>Illustration</summary>
 
@@ -176,7 +176,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 </details>
 
 > Ajoutez le serveur TrueNAS à votre adaptateur
--  Allez dans l'onglet **Dynamic discovery** 
+- Allez dans l'onglet **Dynamic discovery** 
 - Ajoutez les informations d'authentification du serveur TrueNAS qui vous avait été fourni
 
 <details>
@@ -187,7 +187,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 </details>
 
-- Vérifiez si les devices apparaissent dans la partie **device** sinon veuillez rescanner les adaptateurs
+> Vérifiez si les devices apparaissent dans la partie **device** sinon veuillez rescanner les adaptateurs
 <details>
 <summary>Illustration</summary>
 
@@ -331,6 +331,11 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 
 ## Bibliographie
 
-[1](#): "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#. (consulté le 02/05/2022) 
+1: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#.
    ** Résumé : Page Web décrivant le lun iSCSI
 
+2: "_Méthode d'authentification CHAP?_", wwwLtruenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2 Block(iSCSI))
+   ** Résumé : Guide d'utilisation du TrueNAS
+
+3: "_Qu'est ce qu'un extend?_", wwwLtruenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2.7 Block(iSCSI))
+   ** Résumé : Guide d'utilisation du TrueNAS
