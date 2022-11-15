@@ -1,9 +1,9 @@
 Dans cette documentation nous allons créer des Lun iSCSI, Monter les Lun dans les hôtes ESX configuré précedemment et configurer un datastore en utilisant ce nouveau disque 
 
-Pour rappel, les Lun iSCSI Sont des unités d'indentification d'un espace de stockage présenté par un ou plusieurs serveurs[^1] , il est souvent employé pour désigner l'espace de stockage
+Pour rappel, les Lun iSCSI Sont des unités d'indentification d'un espace de stockage présenté par un ou plusieurs serveurs [[1]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi/) , il est souvent employé pour désigner l'espace de stockage
 # I. Authentification sur l'interface web du TrueNas
 
-## 1. Activez votre VPN 
+## 1. Activez votre VPN
 
 Pour vous connecter au trueNas vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation
 
@@ -331,6 +331,6 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 
 ## Bibliographie
 
-[^1]: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#:~:text=Un%20LUN%20(Logical%20Unit%20Number,une%20unit%C3%A9%20de%20stockage%20SAN. (consulté le 02/05/2022) 
+1: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#. (consulté le 02/05/2022) 
    ** Résumé : Page Web décrivant le lun iSCSI
 
