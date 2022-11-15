@@ -1,17 +1,17 @@
-Dans cette documentation nous allons créer des Lun iSCSI, Monter les Lun dans les hôtes ESX configuré précedemment et configurer un datastore en utilisant ce nouveau disque 
+Dans cette documentation nous allons créer des Lun iSCSI, Monter les Lun dans les hôtes ESX configuré précédemment et configurer un datastore en utilisant ce nouveau disque.
 
-Pour rappel, les Lun iSCSI sont des unités d'indentification d'un espace de stockage présenté par un ou plusieurs serveurs [[1]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie) , il est souvent employé pour désigner l'espace de stockage
+Pour rappel, les Lun iSCSI sont des unités d'identification d'un espace de stockage présenté par un ou plusieurs serveurs [[1]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie) , il est souvent employé pour désigner l'espace de stockage.
 # I. Authentification sur l'interface web du TrueNas
 
 ## 1. Activez votre VPN
 
-Pour vous connecter au trueNas vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation
+Pour vous connecter au trueNas vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation.
 
 ## 2. Connectez vous sur le TrueNas
 
-Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et connectez vous avec les informations d'identification fournies par les professeurs
+Rendez-vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et connectez-vous avec les informations d'identification fournies par les professeurs.
 
-*Il est probable que lorsque vous allez ouvrir la page dans votre navigateur, celle-ci vous indique que votre connexion n'est pas privée ! Veuillez accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
+*Il est probable que lorsque vous allez ouvrir la page dans votre navigateur, celle-ci vous indique que votre connexion n'est pas privée ! Veuillez accepter quand même et continuer sur le site qui est marqué comme dangereux*.
 <details>
 <summary>Illustration</summary>
 
@@ -23,8 +23,9 @@ Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et con
 
 ## 1. Ajoutez un nouveau Zvol
 
-Le Zvol est un disque virtuel qui est une partie du pool
-Dans la barre latérale gauche de l'interface, Allez dans <b>Storage</b> puis dans <b>Pool</b>. Cliquez sur les ⁝ à gauche du San Students et faites **add Zvol** pour créer un nouveau Zvol 
+Un volume ZFS (Zvol) est un jeu de données qui représente un périphérique bloc. Ceux-ci sont nécessaires lors de la configuration d'un partage iSCSI.
+
+Dans la barre latérale gauche de l'interface, allez dans <b>Storage</b> puis dans <b>Pool</b>. Cliquez sur les ⁝ (3 points à gauche du San Students) et faites **add Zvol** pour créer un nouveau Zvol.
 
 <details>
 <summary>Illustration</summary>
@@ -35,7 +36,8 @@ Dans la barre latérale gauche de l'interface, Allez dans <b>Storage</b> puis da
 
 ## 2. Paramétrez votre Zvol
 
-Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez le **Nom** et la **Taille** de votre volume comme indiqué dans l'illustration et laissé les autres paramètres par défaut
+Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurer le **nom** et la **taille** du volume tel qu'indiqué sur l'illustration et conserver les autres paramètres par défaut.
+
 <details>
 <summary>Illustration</summary>
 
@@ -45,12 +47,12 @@ Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez
 
 # III. Configurez et liez vos paramètre d'authentification CHAP
 
-CHAP une méthode d'authentification qui utilise un secret partagé et une authentification à trois voies pour déterminer si un système est autorisé à accéder au périphérique de stockage et pour confirmer périodiquement que la session n'a pas été piratée par un autre système. Dans iSCSI, l'initiateur (client) effectue l'authentification CHAP [[2]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie)
+CHAP une méthode d'authentification qui utilise un secret partagé et une authentification à trois voies pour déterminer si un système est autorisé à accéder au périphérique de stockage et pour confirmer périodiquement que la session n'a pas été piratée par un autre système. Dans iSCSI, l'initiateur (client) effectue l'authentification CHAP [[2]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie).
 
 ## 1. Créez un nouveau groupe d'authentification
 
-- Toujours sur la barre latérale gauche, allez dans la partie **Sharing** puis dans **Block Shares (iSCSI)** 
-- Allez dans l'onglet **Authorized Access** comme indiqué dans l'illustration ci-dessous et ajoutez une nouveau groupe
+- Toujours sur la barre latérale gauche, allez dans la partie **Sharing** puis dans **Block Shares (iSCSI)**.
+- Allez dans l'onglet **Authorized Access** comme indiqué dans l'illustration ci-dessous et ajoutez une nouveau groupe.
 <details>
 <summary>Illustration 1</summary>
 
@@ -58,7 +60,7 @@ CHAP une méthode d'authentification qui utilise un secret partagé et une authe
 
 </details>
 
-- Entrez les informations de votre groupe (ID, user , password) comme indiquez sur l'illustration ci-dessous et laissez les champs Peer User vide
+- Entrez les informations de votre groupe (ID, user , password) comme indiquez sur l'illustration ci-dessous et laissez les champs Peer User vide.
 <details>
 <summary>Illustration 2</summary>
 
