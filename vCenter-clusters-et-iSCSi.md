@@ -1,17 +1,17 @@
-Dans cette documentation nous allons créez des Lun iSCSI, Montez les Lun dans les hôtes ESX configurez précedemment et configurer un datastore en utilisant ce nouveau disque 
+Dans cette documentation nous allons créer des Lun iSCSI, Monter les Lun dans les hôtes ESX configuré précedemment et configurer un datastore en utilisant ce nouveau disque 
 
-Pour rappel, les Lun iSCSI Sont des grappe de RAID concu à partir de disques durs physiquement connectés à une machine dédiée et qui sont sur un réseau 
+Pour rappel, les Lun iSCSI Sont des grappes de RAID concus à partir de disques durs physiquement connectés à une machine dédiée et qui sont sur un réseau 
 # I. Authentification sur l'interface web du TrueNas
 
 ## 1. Activez votre VPN
 
-Pour vous connecter au trueNas vous avez tout devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation
+Pour vous connecter au trueNas vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation
 
 ## 2. Connectez vous sur le TrueNas
 
-Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et connecter vous avec les informations d'identification fournies par les professeurs
+Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et connectez vous avec les informations d'identification fournies par les professeurs
 
-*Il est probable que lorsque vous ouvrez la page dans votre navigateur, celle-ci vous indique que la connexion n'est pas privé ! Cependant, accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
+*Il est probable que lorsque vous allez ouvrir la page dans votre navigateur, celle-ci vous indique que votre connexion n'est pas privée ! Veuillez accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
 <details>
 <summary>Illustration</summary>
 
@@ -24,7 +24,7 @@ Rendez vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et con
 ## 1. Ajoutez un nouveau Zvol
 
 Le Zvol est un disque virtuel qui est une partie du pool
-Dans la barre latérale gauche de l'interface, Allez dans <b>Storage</b> puis dans <b>Pool</b>. Cliquez sur les ⁝ à gauche du San Students et faite add Zvol pour créer un nouveau Zvol 
+Dans la barre latérale gauche de l'interface, Allez dans <b>Storage</b> puis dans <b>Pool</b>. Cliquez sur les ⁝ à gauche du San Students et faites **add Zvol** pour créer un nouveau Zvol 
 
 <details>
 <summary>Illustration</summary>
@@ -35,7 +35,7 @@ Dans la barre latérale gauche de l'interface, Allez dans <b>Storage</b> puis da
 
 ## 2. Paramétrez votre Zvol
 
-Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez le **Nom** et la **Taille** de votre volume comme indiquez dans l'illustration et laissez les autres paramètres par défaut
+Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez le **Nom** et la **Taille** de votre volume comme indiqué dans l'illustration et laissé les autres paramètres par défaut
 <details>
 <summary>Illustration</summary>
 
@@ -43,7 +43,7 @@ Vous vous retrouverez sur l'interface de configuration de votre Zvol. Configurez
 
 </details>
 
-# III. Configurer et lier vos paramètre d'authentification CHAP
+# III. Configurez et liez vos paramètre d'authentification CHAP
 
 CHAP est une méthode d'authentification qui va permettre l'authentification des machines clientes qui pourront utiliser le protocole iSCSI
 
@@ -58,7 +58,7 @@ CHAP est une méthode d'authentification qui va permettre l'authentification des
 
 </details>
 
-- Entrez les informations de votre groupe (ID, user , password) comme indiquez sur l'illustration ci-dessous et laissez les champs Peer User
+- Entrez les informations de votre groupe (ID, user , password) comme indiquez sur l'illustration ci-dessous et laissez les champs Peer User vide
 <details>
 <summary>Illustration 2</summary>
 
@@ -66,9 +66,9 @@ CHAP est une méthode d'authentification qui va permettre l'authentification des
 
 </details>
 
-## 2. Liez les paramètres d'authentification aux autres groupes
+## 2. Liez les paramètres d'authentification a votre groupe
 
-Le target va nous permettre de lier notre volume précedemment crée au paramètre d'authentification CHAP
+Le target va nous permettre de lier notre volume précedemment crée aux paramètres d'authentification CHAP
 
 - Allez dans l'onglet **Targets** comme indiqué dans l'illustration et ajoutez un nouveau target qui va être relié par la suite au Zvol
 <details>
@@ -79,10 +79,10 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 </details>
 
 > Configurez votre target et reliez le au groupe comme indiquez sur l'illustration
-- Choisisser votre **target name**
+- Choisissez votre **target name**
 - Mettez le **Group ID** sur celui dans lequel vous avez placez votre groupe 
 - choisissez la méthode d'authentification **CHAP**
-- L'initiator Group ID choisissez **(ALL Initiators Allowed)** et l'authentification group number sera votre groupe précedemment crée
+- Pour l'initiator Group ID choisissez **(ALL Initiators Allowed)** et l'authentification group number sera votre groupe précedemment crée
 
 <details>
 <summary>Illustration</summary>
@@ -91,9 +91,9 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 
 </details>
 
-# IV. Lier votre volume au paramètre d'authentification
+# IV. Liez votre volume au paramètre d'authentification
 
-## 1. Partager votre volume Zvol 
+## 1. Partagez votre volume Zvol 
 
 - Allez dans l'onglet **Extends** toujours dans la partie Sharing comme indiquée dans l'illustration et ajoutez votre volume
 
@@ -117,9 +117,9 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 
 </details>
 
-## 2. Lier votre volume Zvol au paramètre d'authentification via le target
+## 2. Liez votre volume Zvol aux paramètres d'authentification via le target
 
-- Allez dans l'onglet **Associated Targets** toujours dans la partie Sharing comme indiquée dans l'illustration et ajoutez votre volume
+- Allez dans l'onglet **Associated Targets** toujours dans la partie **Sharing** comme indiquée dans l'illustration et ajoutez votre volume
 
 <details>
 <summary>Illustration</summary>
@@ -136,15 +136,15 @@ Le target va nous permettre de lier notre volume précedemment crée au paramèt
 
 </details>
 
-Maintenant que nous avons terminer la configuration de notre Lun iSCSI dans l'interface du TrueNas, nous allons monter ce Lun dans l'ESX et configurer un datastore en utilisant ce nouveau Lun
+Maintenant que nous avons terminé la configuration de notre Lun iSCSI dans l'interface du TrueNas, nous allons monter ce Lun dans l'ESX et configurer un datastore en utilisant ce nouveau Lun
 
 # V. Montez vos Lun dans chacun des hôtes de l'ESX 
 
 ## 1. Connectez vous à l'interface web du vCenter
 
-Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#) et entrez les même informations d'authentification qu'on vous a fourni pour le VPN
+Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#) et entrez les mêmes informations d'authentification qu'on vous a fourni pour le VPN
 
-*Il est probable que lorsque vous ouvrez la page dans votre navigateur, celle-ci vous indique que la connexion n'est pas privé ! Cependant, accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
+*Il est probable que lorsque vous allez ouvrir la page dans votre navigateur, celle-ci vous indique que la connexion n'est pas privée ! Veuillez accepter quand-même et continuer sur le site qui est marqué comme dangereux*.
 <details>
 <summary>Illustration</summary>
 
@@ -154,7 +154,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 ## 2. Montez le Lun sur les hôtes
 
-> Ajouter un nouvel adaptateur iSCSI sur votre hôte comme indiquez dans l'illustration
+> Ajoutez un nouvel adaptateur iSCSI sur votre hôte comme indiquez dans l'illustration
 - Dans votre cluster choisissez l'hôte sur lequel vous voulez ajouter votre le Lun
 - Puis dans l'onglet **Configure** choisissez **Storage adaptater** et vous faites **ADD SOFTWARE ADAPTER** puis **Add iSCSI adapter** comme indiqué dans l'illustration
 <details>
@@ -164,9 +164,9 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 </details>
 
-> Editer la méthode d'authentification de cette adaptateur
+> Editez la méthode d'authentification de cette adaptateur
 -  Selectionner l'adaptateur iSCSI que vous venez d'ajouter et rendez vous dans l'onglet **Properties**
-- Editez la méthode d'authentification : choisissez Use unidirectional CHAP et entrez la combinaison usr/pwd configuré dans le TrueNas
+- Editez la méthode d'authentification : choisissez Use unidirectional CHAP et entrez la combinaison usr/pwd configuré dans le TrueNas dans la partie **Authorized Access**
 <details>
 <summary>Illustration</summary>
 
@@ -177,7 +177,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 > Ajoutez le serveur TrueNAS à votre adaptateur
 -  Allez dans l'onglet **Dynamic discovery** 
-- Ajoutez les informations d'authentification dU serveur TrueNAS qui vous a été fourni
+- Ajoutez les informations d'authentification du serveur TrueNAS qui vous avait été fourni
 
 <details>
 <summary>Illustration</summary>
@@ -187,7 +187,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 </details>
 
-- Vérifiez si les devices apparaissent dans la partie **device** sinon veuillez à rescanner les adaptateurs
+- Vérifiez si les devices apparaissent dans la partie **device** sinon veuillez rescanner les adaptateurs
 <details>
 <summary>Illustration</summary>
 
@@ -223,7 +223,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 </details>
 
 <details>
-<summary> Gardez les options suivantes par défaut : La version de VMFS, et les partitions de configuration du datastore</summary>
+<summary> Gardez les options suivantes par défaut : <b>La version de VMFS</b>, et les <b>partitions de configuration du datastore</b></summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201541343-c24bf697-b32c-413b-84d0-cc59b6ffc5e7.png)
 
@@ -235,9 +235,9 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 ## 3. Configurez vMotion sur vos hôtes
 
-vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dans le même datacenter virtuel
+vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dans le même datacenter virtuel sans intéruption.
 
-- Allez dans la partie **configure** et faites **Editez** sur le VMkernel Adaptater qui est présent comme indiquez dans l'illustration
+- Allez dans la partie **configure** et faites **Editez** sur le VMkernel Adaptater qui est présent comme indiqué dans l'illustration
 
 <details>
 <summary> Choisissez votre <b>Lun ID</b> qui a été crée dans le TrueNAS</summary>
@@ -258,7 +258,7 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 
 ## 1. Créez une machine virtuelle sur un de vos hôtes 
 
-> Dimensionnez et créez vptre machine virtuelle dans votre hôte
+> Dimensionnez et créez votre machine virtuelle dans votre hôte
  
 <details>
 <summary>Faites un clic droit sur votre hôte et choisissez creez une nouvelle machine virtuelle</summary>
@@ -281,20 +281,20 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 
 </details>
 <details>
-<summary>Sélectionnez votre le Datastore général datastore </summary>
+<summary>Sélectionnez votre le datastore</summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201543547-88532706-410c-4fe0-aa9c-cf246327edd8.png)
 
 </details>
 <details>
-<summary>Choisissez votre os pour créez la machine virtuelle </summary>
+<summary>Choisissez votre os pour créer la machine virtuelle </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201543662-332e9be5-d14c-49a8-8b1d-1f96a6e0da89.png)
 
 </details>
 
 <details>
-<summary>Sélectionnez l'iso dans le dossier ISO au niveau de votre datastore comme indiqué</summary>
+<summary>Sélectionnez l'iso dans le dossier ISO au niveau de votre datastore comme indiqué dans l'illustration</summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201543995-48faab3a-ad15-4961-883b-521ed8aa7aee.png)
 
@@ -310,14 +310,14 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 </details>
 
 <details>
-<summary> Sélectionnez <b>Change compute resource only</b>  </summary>
+<summary> Sélectionnez <i><b>Change compute resource only</b><i>  </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201544402-29cfb865-f6ce-462c-8b58-91aeccc6d7a1.png)
 
 </details>
 
 <details>
-<summary>Choisissez votre hôte dans la partie compute ressource  </summary>
+<summary>Choisissez votre hôte dans la partie <i><b>compute ressource<b><i>  </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201544608-cea5cd70-f2a9-4a56-86b4-77284b60da04.png)
 
