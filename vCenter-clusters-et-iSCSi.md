@@ -268,14 +268,14 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 </details>
 
 <details>
-<summary> Choisissez le dossier dans lequel votre datastore se trouve comme indiqué dans l'illustration </summary>
+<summary> Choisissez le dossier dans lequel votre hôte se trouve comme indiqué dans l'illustration </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201543347-819e1134-91d2-4ce6-9ee4-9e68a78140f6.png)
 
 </details>
 
 <details>
-<summary>Sélectionnez votre datastore </summary>
+<summary>Sélectionnez votre hôte afin de retrouver votre datastore configuré</summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201543451-f4fb77f7-52b7-4059-9168-9d4db89752a8.png)
 
@@ -317,7 +317,7 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 </details>
 
 <details>
-<summary>Choisissez votre datastore dans la partie compute ressource  </summary>
+<summary>Choisissez votre hôte dans la partie compute ressource  </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201544608-cea5cd70-f2a9-4a56-86b4-77284b60da04.png)
 
