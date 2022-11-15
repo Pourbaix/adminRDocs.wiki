@@ -1,15 +1,15 @@
 Dans cette documentation nous allons créer des Lun iSCSI, Monter les Lun dans les hôtes ESX configuré précédemment et configurer un datastore en utilisant ce nouveau disque.
 
 Pour rappel, les Lun iSCSI sont des unités d'identification d'un espace de stockage présenté par un ou plusieurs serveurs [[1]](https://github.com/Pourbaix/adminRDocs/wiki/vCenter-clusters-et-iSCSi#bibliographie) , il est souvent employé pour désigner l'espace de stockage.
-# I. Authentification sur l'interface web du TrueNas
+# I. Authentification sur l'interface web du TrueNAS
 
 ## 1. Activez votre VPN
 
-Pour vous connecter au trueNas vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation.
+Pour vous connecter au TrueNAS vous devez tout d'abord activer votre VPN. Si vous n'avez pas encore de VPN actif veuillez suivre cette [procedure](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) d'installation.
 
-## 2. Connectez vous sur le TrueNas
+## 2. Connectez vous sur le TrueNAS
 
-Rendez-vous sur la plateforme du [TrueNas](https://truenas.ephec-ti.labo) et connectez-vous avec les informations d'identification fournies par les professeurs.
+Rendez-vous sur la plateforme du [TrueNAS](https://truenas.ephec-ti.labo) et connectez-vous avec les informations d'identification fournies par les professeurs.
 
 *Il est probable que lorsque vous allez ouvrir la page dans votre navigateur, celle-ci vous indique que votre connexion n'est pas privée ! Veuillez accepter quand même et continuer sur le site qui est marqué comme dangereux*.
 <details>
@@ -138,7 +138,7 @@ Le target va nous permettre de lier notre volume précedemment crée aux paramè
 
 </details>
 
-Maintenant que nous avons terminé la configuration de notre Lun iSCSI dans l'interface du TrueNas, nous allons monter ce Lun dans l'ESX et configurer un datastore en utilisant ce nouveau Lun
+Maintenant que nous avons terminé la configuration de notre Lun iSCSI dans l'interface du TrueNAS, nous allons monter ce Lun dans l'ESX et configurer un datastore en utilisant ce nouveau Lun
 
 # V. Montez vos Lun dans chacun des hôtes de l'ESX 
 
@@ -168,7 +168,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 > Editez la méthode d'authentification de cette adaptateur
 -  Selectionner l'adaptateur iSCSI que vous venez d'ajouter et rendez vous dans l'onglet **Properties**
-- Editez la méthode d'authentification : choisissez Use unidirectional CHAP et entrez la combinaison usr/pwd configuré dans le TrueNas dans la partie **Authorized Access**
+- Editez la méthode d'authentification : choisissez Use unidirectional CHAP et entrez la combinaison usr/pwd configuré dans le TrueNAS dans la partie **Authorized Access**
 <details>
 <summary>Illustration</summary>
 
