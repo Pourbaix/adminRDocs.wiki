@@ -331,14 +331,11 @@ vMotion permet une migration à chaud sans interruption de service des charges d
 
 ## Bibliographie
 
-1: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#.
-   * Résumé : Description d'un lun iSCSI
+1: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#.*Résumé : Description d'un lun iSCSI*
 
-2: "_Méthode d'authentification CHAP?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2 Block(iSCSI))
-   * Résumé : Guide d'utilisation du TrueNAS
+2: "_Méthode d'authentification CHAP?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2 Block(iSCSI))*Résumé : Guide d'utilisation du TrueNAS*
 
-3: "_Qu'est ce qu'un extend?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2.7 Block(iSCSI))
-   * Résumé : Guide d'utilisation du TrueNAS
+3: "_Qu'est ce qu'un extend?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2.7 Block(iSCSI))*Résumé : Guide d'utilisation du TrueNAS*
 
 4: "_Qu'est ce qu'un vMotion?_", www.vmware.com, https://www.vmware.com/fr/products/vsphere/vmotion.html. 
-   * Résumé : Explication de la technologie vMotion
+*Résumé : Explication de la technologie vMotion*
