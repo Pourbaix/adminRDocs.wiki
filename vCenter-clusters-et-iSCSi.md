@@ -303,7 +303,7 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 ## 1. Migrez votre machine vers l'hôte 
 
 <details>
-<summary> Faites un clic droit sur votre hôte et choisissez **Migrer** </summary>
+<summary> Faites un clic droit sur votre hôte et choisissez <b>Migrer</b> </summary>
 
 ![image](https://user-images.githubusercontent.com/74672498/201544170-b2d2eb28-df12-4ce1-adfc-cd4bc067c8df.png)
 
