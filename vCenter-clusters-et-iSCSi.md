@@ -235,7 +235,7 @@ Rendez vous sur la page de connexion de [vcenter](https://vcenter.ephec-ti.lab/#
 
 ## 3. Configurez vMotion sur vos hôtes
 
-vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dans le même datacenter virtuel sans intéruption. [[]]
+vMotion permet une migration à chaud sans interruption de service des charges de travail d’un serveur à un autre, de manière à ce que vos utilisateurs puissent continuer à accéder aux systèmes dont ils ont besoin pour rester productifs. [[4]]()
 
 - Allez dans la partie **configure** et faites **Editez** sur le VMkernel Adaptater qui est présent comme indiqué dans l'illustration
 
@@ -332,10 +332,13 @@ vMotion vous permet de migrer vos machines virtuelles d'un hôte à un autre dan
 ## Bibliographie
 
 1: "_Qu'est-ce qu'un Lun iSCSI?_", wikipedia.org, https://fr.wikipedia.org/wiki/Logical_Unit_Number#.
-   ** Résumé : Page Web décrivant le lun iSCSI
+   * Résumé : Description d'un lun iSCSI
 
-2: "_Méthode d'authentification CHAP?_", wwwLtruenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2 Block(iSCSI))
-   ** Résumé : Guide d'utilisation du TrueNAS
+2: "_Méthode d'authentification CHAP?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2 Block(iSCSI))
+   * Résumé : Guide d'utilisation du TrueNAS
 
-3: "_Qu'est ce qu'un extend?_", wwwLtruenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2.7 Block(iSCSI))
-   ** Résumé : Guide d'utilisation du TrueNAS
+3: "_Qu'est ce qu'un extend?_", www.truenas.com, https://www.truenas.com/docs/files/TrueNAS-11.3-U5-User-Guide.pdf. (consulté la section 11.2.7 Block(iSCSI))
+   * Résumé : Guide d'utilisation du TrueNAS
+
+4: "_Qu'est ce qu'un vMotion?_", www.vmware.com, https://www.vmware.com/fr/products/vsphere/vmotion.html. 
+   * Résumé : Explication de la technologie vMotion
