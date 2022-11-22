@@ -29,6 +29,8 @@ Ensuite, connectez vous sur l’interface web du vCenter `https://vcenter.ephec-
 <summary>Illustration</summary>
 
 ![image](https://user-images.githubusercontent.com/91373823/203297038-112e5f53-b68f-4b52-8f3d-bdf6fb614fca.png)
+![image](https://user-images.githubusercontent.com/91373823/203298905-45d2be98-ec54-4069-94b8-b00f8e43d429.png)
+![image](https://user-images.githubusercontent.com/91373823/203299113-fd7e1061-68dc-4765-aec9-df11edc37344.png)
 
 </details>
 
