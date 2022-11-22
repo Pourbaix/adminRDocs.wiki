@@ -21,8 +21,16 @@ En effet, il va falloir:
 
 # Prérequis
 
-Pour commencer ce labo, il faut avoir configuré puis activé OpenVPN et être connecté à Vcenter .
-Cliquer [ici](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) pour en savoir plus.
+Pour commencer ce labo, connectez-vous au datacenter TI avec OpenVPN (vous devez configurer puis activer OpenVPN). Cliquer [ici](https://github.com/Pourbaix/adminRDocs/wiki/Mise-en-place-du-VPN) pour en savoir plus.
+
+Ensuite, connectez vous sur l’interface web du vCenter `https://vcenter.ephec-ti.lab`. Vous utilisez la même combinaison login/mot de passe que celle utilisée pour vous connecter au VPN.
+
+<details>
+<summary>Illustration</summary>
+
+![image](https://user-images.githubusercontent.com/91373823/203297038-112e5f53-b68f-4b52-8f3d-bdf6fb614fca.png)
+
+</details>
 
 # Quelques changements de la configuration réseau
 
