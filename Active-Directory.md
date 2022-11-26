@@ -157,6 +157,30 @@ Suiver la configuration habituelle:
 
 Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vous obteniez une erreur parlant de la virtualisation Intel vt-x/ept. Cette erreur vous indiquera alors que la machine n'est pas compatible avec cette technologie. Pour la résoudre rendez-vous dans la partie troubleshooting.
 
+## Configuration du Windows Server
+
+### **A. Installation des VMWare Tools**
+
+Premièrement nous allons activer les VMWare Tools pour faciliter l'utilisation et l'intégration avec notre VM.
+
+Si vous ne savez pas comment les installer, rendez vous sur [**cette page du wiki**](https://github.com/Pourbaix/adminRDocs/wiki/Installer-VMWare-Tools) qui explique comment faire.
+
+### **B. Changer le nom du serveur**
+
+Pour respecter une bonne nomenclature, nous allons changer le nom du serveur Windwos fraichement créer en utilisant cette nommenclature: _'DC'_ + _'-'_ + _numéro de groupe_.
+Par exemple: DC-1.2
+
+Pour changer le nom d'une machine virtuelle, rien de plus simple! Il vous suffit de faire un clique droit sur la machine et puis de cliquer sur "renommer".
+
+### **C. Configuration du bon fuseau horaire**
+
+Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server.
+
+### **D. Configurer l'adressage du Windows Server**
+
+
+
+
 # troubleshooting:
 
 Activer "Exposer l'assistance matérielle à la virtualisation au SE invité" pour la VM hôte.
