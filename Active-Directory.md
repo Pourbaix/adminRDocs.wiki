@@ -137,7 +137,7 @@ Suiver la configuration habituelle:
 -   Sélectionner l'hote dans lequel la machine sera hébergée,
 -   Sélectionner le DataStore 5 pour le stockage
 -   Pour la compatibilité, sélectionner EsXi 7.0 U2 ou ultérieur,
--   Sélectionner windows server 2019 en tant que OS invité,
+-   Sélectionner windows server 2022 en tant que OS invité,
 -   Pour la configuration du matériel indiquer 2Go de CPU, 2Go de mémoire et 60 Go de disque dur,
 -   Sélectionner le fichier ISO 'SERVER_EVAL_x64FRE_en-us.iso' dans le dossier ISO depuis la configuration lecteur CD/DVD et cocher "connecté".
 
