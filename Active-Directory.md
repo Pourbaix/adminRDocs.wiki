@@ -1,13 +1,13 @@
 Dans ce labo nous allons comment configurer un Active Directory.
 
 Qu'est ce que Active Directory https://www.quest.com/solutions/active-directory/what-is-active-directory.aspx
+[A compléter]
 
-
-# Tâches 
+# Tâches
 
 ### Pour commencer ce labo, il nous faut d'abord procéder à une petite modification réseau.
 
-En effet, il va falloir: 
+En effet, il va falloir:
 
 1. Ajouter les deux VM Esxi dans le nouveau portGroup EsxStudents
 
@@ -51,8 +51,6 @@ Finallement, sélectionner le portgroup "EsxStudents" et cliquer sur OK.
 
 </details>
 
-
-
 ## 2. Changer la configuration des deux VM Esxi pour les placer dans le VLAN n°101:
 
 Pour changer le vlan d'une VM Esxi, il faut lancer la console web pour pouvoir modifier les paramètres de l'OS.
@@ -83,8 +81,6 @@ Vous pouvez maintenant indiquer le numéro du VLAN dans lequel cette VM se trouv
 
 Appuyer ensuite sur la touche Esc pour enregistrer les changements.
 
-
-
 ## 3. Ajouter un nouveau portGroup "ServerStudents" dans les hôtes Esxi avec l'id de VLAN n° 103:
 
 Dans la barre de navigation de votre ordinateur tapper l'adresse ip de la machine Esxi à laquelle vous souhaitez vous connecter (Si aucune adresse n'est configurée, référez-vous au tuto précédent).
@@ -101,7 +97,6 @@ Une fois connecté, vous tomberez sur une nouvelle page dont l'interface peut vo
 Ici, cliquer sur "Mise en réseau" puis sur "Ajouter un groupe de ports".
 Dans la fenêtre qui vient de s'ouvrir indiquer le nom du nouveaux portGroup et l'id du VLAN associé (ici ServerStudents et 103).
 
-
 <details>
 <summary>Aide en image</summary>
 
@@ -110,7 +105,6 @@ Dans la fenêtre qui vient de s'ouvrir indiquer le nom du nouveaux portGroup et 
 ![Capture d’écran 2022-11-18 154734](https://user-images.githubusercontent.com/71372371/202750840-c372958d-15c2-44ec-b6ad-a7af8884c884.png)
 
 </details>
-
 
 ## 4. Modifier le vswitch (vswitch0) pour autoriser les trois stratégies de sécurité:
 
@@ -127,5 +121,43 @@ Dans le menu des paramètres, il faut se rendre dans l'onglet "Sécurité" pour 
 
 </details>
 
-
 Une fois toutes ces manipulations réalisées, vous êtes près à commencer la configuration de l'Active Directory
+
+# Configuration de Active Directory
+
+## Création d'une vm windows server
+
+Pour commencer, nous allons créer une nouvelle machine virtuelle pour héberger le serveur windows.
+
+Pour cela effectuer un clique droit sur la machine Esxi hote choisie et sélectionner: "Nouvele machine virtuelle".
+
+Suiver la configuration habituelle:
+
+-   Sélectionner le dossier students dans Dc-Stu,
+-   Sélectionner l'hote dans lequel la machine sera hébergée,
+-   Sélectionner le DataStore 5 pour le stockage
+-   Pour la compatibilité, sélectionner EsXi 7.0 U2 ou ultérieur,
+-   Sélectionner windows server 2019 en tant que OS invité,
+-   Pour la configuration du matériel indiquer 2Go de CPU, 2Go de mémoire et 60 Go de disque dur,
+-   Sélectionner le fichier ISO 'SERVER_EVAL_x64FRE_en-us.iso' dans le dossier ISO depuis la configuration lecteur CD/DVD et cocher "connecté".
+
+<details>
+<summary>Aide en images</summary>
+
+![1](https://user-images.githubusercontent.com/71372371/204082934-d50449dc-8920-44ec-b69d-5f17940bd836.png)
+![Capture d’écran 2022-11-25 200835](https://user-images.githubusercontent.com/71372371/204082956-293d4810-52bd-4f03-ae4a-590cbd95085b.png)
+![Capture d’écran 2022-11-25 200939](https://user-images.githubusercontent.com/71372371/204082963-b910c265-742e-4102-ae9f-9d4a7cc78562.png)
+![Capture d’écran 2022-11-25 201105](https://user-images.githubusercontent.com/71372371/204082999-1c1a16eb-6ca2-4392-94b6-a99022c3fefd.png)
+![Capture d’écran 2022-11-25 185337](https://user-images.githubusercontent.com/71372371/204083009-47ce8abf-0bc9-427f-a068-12530298a11d.png)
+![Capture d’écran 2022-11-26 110249](https://user-images.githubusercontent.com/71372371/204083151-cdbaa8bf-a91e-4978-b799-2ad718364cf2.png)
+![Capture d’écran 2022-11-25 185456](https://user-images.githubusercontent.com/71372371/204083039-98282238-9728-43dd-a21b-5937cb4e0166.png)
+![Capture d’écran 2022-11-25 201348](https://user-images.githubusercontent.com/71372371/204083056-aa7a515b-7c80-4535-89ed-b3c5ee955606.png)
+
+</details>
+
+Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vous obteniez une erreur parlant de la virtualisation Intel vt-x/ept. Cette erreur vous indiquera alors que la machine n'est pas compatible avec cette technologie. Pour la résoudre rendez-vous dans la partie troubleshooting.
+
+# troubleshooting:
+
+Activer "Exposer l'assistance matérielle à la virtualisation au SE invité" pour la VM hôte.
+[A compléter]
