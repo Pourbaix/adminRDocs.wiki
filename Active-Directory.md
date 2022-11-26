@@ -125,7 +125,7 @@ Une fois toutes ces manipulations réalisées, vous êtes près à commencer la 
 
 # Configuration de Active Directory
 
-## Création d'une vm windows server
+## Création d'une vm Windows Server
 
 Pour commencer, nous allons créer une nouvelle machine virtuelle pour héberger le serveur windows.
 
@@ -157,7 +157,7 @@ Suiver la configuration habituelle:
 
 Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vous obteniez une erreur parlant de la virtualisation Intel vt-x/ept. Cette erreur vous indiquera alors que la machine n'est pas compatible avec cette technologie. Pour la résoudre rendez-vous dans la partie troubleshooting.
 
-## Configuration du Windows Server
+## Configuration de la vm Windows Server
 
 ### **A. Installation des VMWare Tools**
 
@@ -172,16 +172,36 @@ Par exemple: DC-1.2
 
 Pour changer le nom d'une machine virtuelle, rien de plus simple! Il vous suffit de faire un clique droit sur la machine et puis de cliquer sur "renommer".
 
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-26 153055](https://user-images.githubusercontent.com/71372371/204095072-57cd8879-26be-4d12-8428-23181bd17feb.png)
+
+</details>
+
 ### **C. Configuration du bon fuseau horaire**
 
-Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server.
+Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server. Pour cela, faite un clique droit sur l'horloge de la barre d'état windows en bas à droite de l'écran. Cliquer sur "Adjust date/time" et dans la section "Time zone" indiquer "(UTC+01:00) Brussels, Copenhagen, Madrid, Paris"
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-26 154431](https://user-images.githubusercontent.com/71372371/204095093-a57e449c-3002-425e-8007-b13a78707a47.png)
+![timezone](https://user-images.githubusercontent.com/71372371/204095098-12744e2d-8532-4fc9-9bec-d9ee43324145.png)
+![Capture d’écran 2022-11-26 154943](https://user-images.githubusercontent.com/71372371/204095102-428ace86-1449-4bdd-9193-8810150314bb.png)
+
+</details>
+
 
 ### **D. Configurer l'adressage du Windows Server**
 
-
-
+Maitenant il faut configurer l'adressage de note machine virtuelle pour qu'elle puisse communiquer avec les autres vm et avoir accès à internet.
 
 # troubleshooting:
 
 Activer "Exposer l'assistance matérielle à la virtualisation au SE invité" pour la VM hôte.
 [A compléter]
+
+# Sources
+
+-   [Ajuster le fuseau horaire sous windows](http://woshub.com/how-to-set-timezone-from-command-prompt-in-windows/)
