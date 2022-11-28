@@ -315,14 +315,14 @@ Pour les créer il vous suffit d'appuyer sur le bouton "Create a new organizatio
 
 **1. Ajout d'un nouvel utilisateur:**
 
-Nous pouvons maintenant ajouter un utilisateur dans l'OU nomée "Utilisateurs". Pour cela cliquer dessus pour rentrer à l'intérieur (Il devrait déjà y avoir d'autre "dossier" comme Users ou builtin par exemple.) puis cliquer sur 'Create a new user in the current container'. Vous devez alors entrer les inforrmations sur ce nouvel utilisateur ainsi qu'un mot de passe.
+Nous pouvons maintenant ajouter un utilisateur dans l'OU nomée "Utilisateurs". Pour cela cliquer dessus pour rentrer à l'intérieur (Il devrait déjà y avoir d'autre "dossier" comme Users ou builtin par exemple.) puis cliquer sur 'Create a new user in the current container'. Vous devez alors entrer les informations sur ce nouvel utilisateur ainsi qu'un mot de passe.
 
 <details>
 <summary>Aide en images</summary>
 
-![Capture d’écran 2022-11-28 170605](https://user-images.githubusercontent.com/71372371/204329784-6fc4d61f-3c57-45dc-bf90-b0b27ed94595.png)
 ![Capture d’écran 2022-11-28 170510](https://user-images.githubusercontent.com/71372371/204329779-2da980e5-b4dc-4a51-8202-57b2d5908058.png)
 ![Capture d’écran 2022-11-28 170539](https://user-images.githubusercontent.com/71372371/204329782-d1429f2a-0e9d-4516-8aff-ff6149452c28.png)
+![Capture d’écran 2022-11-28 170605](https://user-images.githubusercontent.com/71372371/204329784-6fc4d61f-3c57-45dc-bf90-b0b27ed94595.png)
 
 </details>
 
@@ -347,8 +347,8 @@ Maintenant il vous suffit de faire un clique droit sur l'utilisateur et de séle
 <details>
 <summary>Aide en images</summary>
 
-![Capture d’écran 2022-11-28 172329](https://user-images.githubusercontent.com/71372371/204329882-f87e6b68-6d1e-4b21-8d5c-8a1a09c5b863.png)
 ![Capture d’écran 2022-11-28 172257](https://user-images.githubusercontent.com/71372371/204329880-ee5b3f10-a290-44a2-8f0f-5353beee8a7f.png)
+![Capture d’écran 2022-11-28 172329](https://user-images.githubusercontent.com/71372371/204329882-f87e6b68-6d1e-4b21-8d5c-8a1a09c5b863.png)
 
 </details>
 
