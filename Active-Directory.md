@@ -209,12 +209,12 @@ Une fois la configuration IP finie, vous pouvez, si vous le souhaitez, cocher la
 <details>
 <summary>Aide en images</summary>
 
-![Capture d’écran 2022-11-27 170310](https://user-images.githubusercontent.com/71372371/204150883-6a2aa704-84b2-4477-858e-64373b888853.png)
-![Capture d’écran 2022-11-27 170400](https://user-images.githubusercontent.com/71372371/204150888-e0cf969b-f89e-41a1-894e-6cd7f62aea89.png)
-![Capture d’écran 2022-11-27 170434](https://user-images.githubusercontent.com/71372371/204150891-c7c6d5bb-32e0-453d-9039-d36acfed70a2.png)
-![Capture d’écran 2022-11-27 170450](https://user-images.githubusercontent.com/71372371/204150893-7e800541-bfdb-41cc-a902-feb159456203.png)
-![Capture d’écran 2022-11-27 170509](https://user-images.githubusercontent.com/71372371/204150895-a293a331-0acf-4e95-a34f-718441e9f278.png)
-![Capture d’écran 2022-11-27 170523](https://user-images.githubusercontent.com/71372371/204150897-9ab612df-ff3c-4ebd-9852-a277534b4299.png)
+![Capture d’écran 2022-11-27 170310](https://user-images.githubusercontent.com/71372371/204308837-aef3e9f3-12f8-4452-abc9-13008e6f2756.png)
+![Capture d’écran 2022-11-27 170400](https://user-images.githubusercontent.com/71372371/204308865-3eef65eb-3859-4594-9024-ea2f19708c1c.png)
+![Capture d’écran 2022-11-27 170434](https://user-images.githubusercontent.com/71372371/204308874-00744673-5b73-4783-9cb3-1ff036f1156d.png)
+![Capture d’écran 2022-11-27 170450](https://user-images.githubusercontent.com/71372371/204308885-71700453-75e5-4668-856d-852413a1930a.png)
+![Capture d’écran 2022-11-27 170509](https://user-images.githubusercontent.com/71372371/204308889-466279ca-8864-49b2-aa03-c5f058b6c2b5.png)
+![Capture d’écran 2022-11-27 170523](https://user-images.githubusercontent.com/71372371/204308896-26ff8f7b-01b1-43d7-808d-912567825c3a.png)
 
 </details>
 
@@ -242,25 +242,52 @@ Une fois l'installation terminée, cliquer sur "close".
 <details>
 <summary>Aide en images</summary>
 
-![Capture d’écran 2022-11-27 174540](https://user-images.githubusercontent.com/71372371/204150908-7b1bce6d-7456-4308-b11d-214dbfe25537.png)
-![Capture d’écran 2022-11-27 174625](https://user-images.githubusercontent.com/71372371/204150911-ad558eae-576f-43bc-b466-e72b01a856d2.png)
-![Capture d’écran 2022-11-27 174638](https://user-images.githubusercontent.com/71372371/204150915-8618028a-5f3a-46d8-9137-ba842cb4eacd.png)
-![Capture d’écran 2022-11-27 174652](https://user-images.githubusercontent.com/71372371/204150916-a6190240-043c-4a4b-9034-51ebd8dcde16.png)
-![Capture d’écran 2022-11-27 174722](https://user-images.githubusercontent.com/71372371/204150918-c5c4b2dc-8e4b-48b0-b2df-ccb23af9b3bb.png)
-![Capture d’écran 2022-11-27 174827](https://user-images.githubusercontent.com/71372371/204150922-2421d7f1-1942-460e-b633-e1dec59282ba.png)
-![Capture d’écran 2022-11-27 180139](https://user-images.githubusercontent.com/71372371/204150926-5b527ed7-433e-4740-a99c-257d755dbe80.png)
-![Capture d’écran 2022-11-27 180152](https://user-images.githubusercontent.com/71372371/204150927-5e513298-1054-448f-9213-c79e76836944.png)
-
+![Capture d’écran 2022-11-27 174638](https://user-images.githubusercontent.com/71372371/204309906-f8cce836-63bc-4d0a-b3b7-68fde9e3e94b.png)
+![Capture d’écran 2022-11-27 174652](https://user-images.githubusercontent.com/71372371/204309908-41b60b8c-37c7-4e31-a1d3-657169cec8f1.png)
+![Capture d’écran 2022-11-27 174722](https://user-images.githubusercontent.com/71372371/204309919-85e10a1f-c9f2-4102-aa9f-645da756dfc3.png)
+![Capture d’écran 2022-11-27 174827](https://user-images.githubusercontent.com/71372371/204309927-1c40105f-a31b-40e1-ac47-c828a6ae52bd.png)
+![Capture d’écran 2022-11-27 180139](https://user-images.githubusercontent.com/71372371/204309930-0e612ece-4dd5-4e2b-9e16-55f891383135.png)
+![Capture d’écran 2022-11-27 180152](https://user-images.githubusercontent.com/71372371/204309935-0e32e77a-2c40-4775-9148-99236091bab8.png)
+![Capture d’écran 2022-11-27 174625](https://user-images.githubusercontent.com/71372371/204309896-150d786c-0f8a-4f4f-a8bc-76310a83b380.png)
+![Capture d’écran 2022-11-27 174540](https://user-images.githubusercontent.com/71372371/204309887-73d53f52-dce0-4374-b87d-909d30a66305.png)
 
 </details>
 
 Maintenant que les rôles ont été ajoutés, il faut les configurer:
 
-1. **Configurer Active Directory:**
+1. **Configurer Active Directory Domain Controller:**
 
 Pour configurer le Domain Controller Active Directory cliquer sur le drapeau en haut à droite de l'écran puis sur le message avec le attention concernant Active Directory.
 
 Sur la première page du popup qui vient de s'ouvrir, sélectionner "Add a new forest" et indiquer le nom pour le nouveau domaine qui va être créé.
+
+Ensuite, après un petit temps de chargement, indiquer sur la nouvelle page le niveau fonctionel de l'AD. Ici nous avons indiquer "Windows Server 2016".
+Indiquer également un mot de passe pour l' "Active Directory Restore Mode".
+
+Après avoir cliquer sur suivant, vous arriverez sur une page avec un message d'avertissement vous disant qu'une déléguation n'a pas pu être crée car la zone parent n'a pas pu être trouvée. Ici ce n'est pas grave car on crée un nouvel arbre.
+
+Continuer donc pour arriver sur une page ou l'on vous demande d'entrer un nom de domaine NetBIOS. Il est conseillé de laisser celui qui est mis par défaut qui est un dérivé du nom de domaine que vous avez précisé à la première étape.
+
+Ensuite laisser les emplacements par défaut pour les trois dossiers système utilisé par Active Directory.
+
+Après avoir cliqué sur suivant vous tomberez sur une page de résumé des options précédemments choisies. Continuer et attender la fin de la vérification. Il est possible que vous obteniez des warnings, ce qui est généralement pas un problème. Cliquer pour finir sur "Intsall" pour installer le Active Directory Domain Controller.
+La machine va alors redémarer et tous sera donc installé.
+
+Après le redémarrage, vous pouvez tester (dans l'invite de commande) si tout à été correctement installé avec les commandes `dcdiag` et `dcdiag /test:DNS`.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-27 181700](https://user-images.githubusercontent.com/71372371/204311083-7b97c5be-d3f3-499f-89a8-7aa89ab9833e.png)
+![Capture d’écran 2022-11-27 181736](https://user-images.githubusercontent.com/71372371/204311100-08adcaff-4cae-4edb-a32c-1673756afdba.png)
+![Capture d’écran 2022-11-28 142509](https://user-images.githubusercontent.com/71372371/204311105-4068071a-1302-4ad5-9cb5-d5b14359c743.png)
+![Capture d’écran 2022-11-28 143435](https://user-images.githubusercontent.com/71372371/204311110-3e34366c-241d-4491-a46e-9fc8db6fe6ac.png)
+![Capture d’écran 2022-11-28 143449](https://user-images.githubusercontent.com/71372371/204311113-1d8fbdae-ab7f-43f8-82fb-6da85e9a1183.png)
+![Capture d’écran 2022-11-28 143747](https://user-images.githubusercontent.com/71372371/204311117-16f8b7a5-6272-4762-91d1-5c4ad40748ee.png)
+![Capture d’écran 2022-11-28 143849](https://user-images.githubusercontent.com/71372371/204311123-30208844-e2eb-48f9-9434-215773306d37.png)
+![Capture d’écran 2022-11-28 144151](https://user-images.githubusercontent.com/71372371/204311128-019a5448-fa87-4d01-b20a-cccf1e703d39.png)
+
+</details>
 
 # troubleshooting:
 
