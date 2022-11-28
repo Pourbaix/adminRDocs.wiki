@@ -255,7 +255,7 @@ Une fois l'installation terminée, cliquer sur "close".
 
 Maintenant que les rôles ont été ajoutés, il faut les configurer:
 
-1. **Configurer Active Directory Domain Controller:**
+**Configurer Active Directory Domain Controller:**
 
 Pour configurer le Domain Controller Active Directory cliquer sur le drapeau en haut à droite de l'écran puis sur le message avec le attention concernant Active Directory.
 
@@ -286,6 +286,69 @@ Après le redémarrage, vous pouvez tester (dans l'invite de commande) si tout �
 ![Capture d’écran 2022-11-28 143747](https://user-images.githubusercontent.com/71372371/204311117-16f8b7a5-6272-4762-91d1-5c4ad40748ee.png)
 ![Capture d’écran 2022-11-28 143849](https://user-images.githubusercontent.com/71372371/204311123-30208844-e2eb-48f9-9434-215773306d37.png)
 ![Capture d’écran 2022-11-28 144151](https://user-images.githubusercontent.com/71372371/204311128-019a5448-fa87-4d01-b20a-cccf1e703d39.png)
+
+</details>
+
+### **F. Ajout d'Organization Units, d'utilisateurs et de groupes**
+
+Tous d'abord, pour gérer les Organization Units il faut se rendre dans la partie "Tools" en haut à droite de l'écran (Voir ScreenShot).
+
+Une fois l'onglet déplié, cliquer sur "Active Directory User and Computers".
+
+Une fenêtre va alors s'ouvrir et depuis celle-ci, on peut gérer différentes choses comme les Organization Units par exemple.
+
+Cliquer sur votre domaine dans l'explorateur à gauche et ensuite créer 3 Organization Units avec comme noms:
+
+-   Utilisateurs
+-   Groupes
+-   Ordinateurs
+
+Pour les créer il vous suffit d'appuyer sur le bouton "Create a new organizational unit in the current container" qui se situe dans la barre d'action dans las partie suppérieure de la fenêtre.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-28 170018](https://user-images.githubusercontent.com/71372371/204329732-862fd1c8-339a-4017-9941-7801d3c5b0f1.png)
+![Capture d’écran 2022-11-28 170045](https://user-images.githubusercontent.com/71372371/204329739-d9eae3bc-e50a-4338-9954-8c51ac6e3d3f.png)
+
+</details>
+
+**1. Ajout d'un nouvel utilisateur:**
+
+Nous pouvons maintenant ajouter un utilisateur dans l'OU nomée "Utilisateurs". Pour cela cliquer dessus pour rentrer à l'intérieur (Il devrait déjà y avoir d'autre "dossier" comme Users ou builtin par exemple.) puis cliquer sur 'Create a new user in the current container'. Vous devez alors entrer les inforrmations sur ce nouvel utilisateur ainsi qu'un mot de passe.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-28 170605](https://user-images.githubusercontent.com/71372371/204329784-6fc4d61f-3c57-45dc-bf90-b0b27ed94595.png)
+![Capture d’écran 2022-11-28 170510](https://user-images.githubusercontent.com/71372371/204329779-2da980e5-b4dc-4a51-8202-57b2d5908058.png)
+![Capture d’écran 2022-11-28 170539](https://user-images.githubusercontent.com/71372371/204329782-d1429f2a-0e9d-4516-8aff-ff6149452c28.png)
+
+</details>
+
+**2. Ajout d'un groupe**
+
+Nou allons ensuite créer un groupe dans lequel nous mettrons notre utilisateur fraichement créé. Pour cela, rendez-vous dans l'Organization Unit nommée "Groupes" que vous avez créé au début du point F.
+
+Cliquer sur le bouton "Create a new group in the current container" et une fenêntre s'ouvrira alors pour que vous puissiez introduire le nom du nouveau groupe. Quand cela est fais cliquez alors sur "OK".
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-28 170754](https://user-images.githubusercontent.com/71372371/204329833-d36be247-2c48-46ea-9f5c-bb6b99e2a6b5.png)
+![Capture d’écran 2022-11-28 170811](https://user-images.githubusercontent.com/71372371/204329839-42082183-bd29-42e8-bb69-f411185f2079.png)
+
+</details>
+
+**3. Ajout de l'utilisateur dans le groupe**
+
+Maintenant il vous suffit de faire un clique droit sur l'utilisateur et de sélectionner "Add to group..." pour indiquer le no du groupe dans lequel vous voulez placer l'utilisateur.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-28 172329](https://user-images.githubusercontent.com/71372371/204329882-f87e6b68-6d1e-4b21-8d5c-8a1a09c5b863.png)
+![Capture d’écran 2022-11-28 172257](https://user-images.githubusercontent.com/71372371/204329880-ee5b3f10-a290-44a2-8f0f-5353beee8a7f.png)
 
 </details>
 
