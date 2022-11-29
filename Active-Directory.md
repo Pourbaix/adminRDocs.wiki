@@ -394,6 +394,15 @@ Vous devrez ensuite entrer le username et le mot de passe de l'utilisateur AD po
 
 </details>
 
+<details>
+<summary>Pour finir, vous pouvez vous rendre dans le DC et vérifier que la machine à bien été ajouté:</summary>
+
+![Capture d’écran 2022-11-29 142948](https://user-images.githubusercontent.com/71372371/204542142-616a3db3-3b32-4d2c-b0f2-55ca38bd8323.png)
+
+</details>
+
+Et vous pouvez comme sur la capture d'écran, mettre la machine dans l'OU "ordinateurs". 
+
 # Troubleshooting:
 
 1. **Problème de compatibilité Intel vt-x/ept:**
@@ -409,7 +418,6 @@ Il est important de préciser que cette case ne peut être cochée si votre VM e
 
 ![Capture d’écran 2022-11-29 091326](https://user-images.githubusercontent.com/71372371/204540593-ec6bfc83-7290-4d7d-ba99-389eb53b309b.png)
 ![Capture d’écran 2022-11-29 091545](https://user-images.githubusercontent.com/71372371/204540605-ca671048-8cba-48d3-8fe4-bd64f7fda2d2.png)
-
 
 </details>
 
