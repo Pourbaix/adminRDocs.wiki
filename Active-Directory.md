@@ -155,7 +155,7 @@ Suiver la configuration habituelle:
 
 </details>
 
-Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vous obteniez une erreur parlant de la virtualisation Intel vt-x/ept. Cette erreur vous indiquera alors que la machine n'est pas compatible avec cette technologie. Pour la résoudre rendez-vous dans la partie troubleshooting.
+Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vous obteniez une erreur parlant de la virtualisation Intel vt-x/ept. Cette erreur vous indiquera alors que la machine n'est pas compatible avec cette technologie. Pour la résoudre **rendez-vous dans la partie troubleshooting**.
 
 ## Configuration de la vm Windows Server
 
@@ -352,9 +352,67 @@ Maintenant il vous suffit de faire un clique droit sur l'utilisateur et de séle
 
 </details>
 
-# troubleshooting:
+### **G. Ajouter une Machine Virtuelle Windows et la connecter à l'AD**
 
-Activer "Exposer l'assistance matérielle à la virtualisation au SE invité" pour la VM hôte.
+**1.Configuration IP**
+
+Maintenant que notre utilisateur est créé et placé dans un groupe, nous allons le faire correspondre à une machine virtuelle.
+
+Pour cela il faut donc créer une nouvelle VM _Windows_ dans le même hôte que votre Windows Server avec le DC. Dans ce cas-ci nous n'avons que des windows server à notre disposition donc note machine client en sera un aussi.
+
+Une fois la nouvelle machine créée (créer-la de la même manière que le DC voir _Configuration Active Directory - Création d'une VM Windows Server_), il va falloir se rendre sur la machine et ajouter le serveur DC en temps que serveur DNS.
+
+Pour cela, il faut se rendre dans les paramètres windows et dans la section "Network and Internet" et ensuite dans la zone de gauche cliquer sur Ethernet.
+
+Vous pourrez alors entrer dans la configuration de l'interface ethernet et mettre ça configuration IP en manuel. Comme cela, vous pourrez entrer l'adresse de la machine et la Default Gateway qui correspond au serveur DC.
+
+Vous pouvez égelement configurer l'adressage en effectuant la manoeuvre du point D (_D. Configurer l'adressage du Windows Server_).
+
+Noublier pas également de changer le fuseau horaire sur cette nouvelle machine pour qu'il corresponde à celui du DC.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-29 135730](https://user-images.githubusercontent.com/71372371/204540754-b628f201-966d-4228-991d-c3311b11349f.png)
+![Capture d’écran 2022-11-29 135815](https://user-images.githubusercontent.com/71372371/204540757-03b2908a-a07d-41fb-a501-db56f54a71e0.png)
+![Capture d’écran 2022-11-29 134404](https://user-images.githubusercontent.com/71372371/204540747-c683be4d-504a-4cca-ae99-abede1e54f21.png)
+![Capture d’écran 2022-11-29 134455](https://user-images.githubusercontent.com/71372371/204540752-7a4ef1a6-f917-4cd1-8f2e-f5344a84bb7a.png)
+
+</details>
+
+**2.Connexion à l'AD**
+
+Pour vous connecter à l'AD depuis la machine client, aller dans les paramètres et dans la partie "about" cliquer sur "Rename this PC". Ensuite, dans la fenêtre qui vient de s'ouvrir cliquer sur "Change..." et préciser le nom de votre domaine Active Directory après avoir coché l'option "Domain".
+Vous devrez ensuite entrer le username et le mot de passe de l'utilisateur AD pour se connecter.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-29 141451](https://user-images.githubusercontent.com/71372371/204540824-b0f169d8-0cfd-46f7-bf0e-c9706fad370b.png)
+![Capture d’écran 2022-11-29 141515](https://user-images.githubusercontent.com/71372371/204540838-4f80210f-8705-4cc7-8472-909cae7320c0.png)
+![Capture d’écran 2022-11-29 141543](https://user-images.githubusercontent.com/71372371/204540841-f0a247f1-226f-4489-8f9e-b915509a3162.png)
+
+</details>
+
+# Troubleshooting:
+
+1. **Problème de compatibilité Intel vt-x/ept:**
+
+Lors du lancement d'une machine virtuelle qui se trouve elle même dans une machine virtuelle, il se peut que quelque soucis se présentent. Ici un message d'erreur apparaitra pour vous informer que la machine n'est pas compatible avec la technologie de virtualisation "Intel vt-x/ept". Pas de panique!
+
+Pour résoudre ce problème il faut activé une option sur la VM hôte. Pour cela rendez-vous dans les paramètres de cette dernière et dans le premier onglet nommé "Matériel Virtuel", il y un champ CPU. Cliquer dessus pour dérouler une vue avec une option à cocher nommée "Exposer l'assistance matérielle à la virtualisation au SE invité". Il faut cocher cette case pour résoudre le problème.
+
+Il est important de préciser que cette case ne peut être cochée si votre VM est en marche. Veillez donc à l'arrêter avant de faire cette manipulation.
+
+<details>
+<summary>Aide en images</summary>
+
+![Capture d’écran 2022-11-29 091326](https://user-images.githubusercontent.com/71372371/204540593-ec6bfc83-7290-4d7d-ba99-389eb53b309b.png)
+![Capture d’écran 2022-11-29 091545](https://user-images.githubusercontent.com/71372371/204540605-ca671048-8cba-48d3-8fe4-bd64f7fda2d2.png)
+
+
+</details>
+
 [A compléter]
 
 # Sources
@@ -362,3 +420,5 @@ Activer "Exposer l'assistance matérielle à la virtualisation au SE invité" po
 -   [Ajuster le fuseau horaire sous windows](http://woshub.com/how-to-set-timezone-from-command-prompt-in-windows/)
 
 -   [Configurer Active Directory](https://petri.com/how-to-install-active-directory-in-windows-server-2019-server-manager/)
+
+-   [Ajouter un ordinateur dans un domaine Active DIrectory](https://smallbusiness.chron.com/add-computer-active-directory-54928.html)
