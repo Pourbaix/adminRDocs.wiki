@@ -1,4 +1,4 @@
-Dans ce labo nous allons comment configurer un Active Directory.
+Dans ce labo, nous allons voir comment configurer un Active Directory.
 
 Qu'est ce que Active Directory https://www.quest.com/solutions/active-directory/what-is-active-directory.aspx
 [A compléter]
@@ -39,7 +39,7 @@ Ensuite, connectez vous sur l’interface web du vCenter `https://vcenter.ephec-
 ## 1. Ajouter les deux VM Esxi dans le nouveau portGroup 'EsxStudents':
 
 Une fois sur vcenter, faites un click droit sur la machine Esxi et rendez-vous dans modifier les paramètres.
-Ensuite dans adaptateur réseau, cliquer sur la valeur actuelle puis sur parcourir.
+Ensuite dans "adaptateur réseau", cliquer sur la valeur actuelle puis sur parcourir.
 Finallement, sélectionner le portgroup "EsxStudents" et cliquer sur OK.
 
 <details>
@@ -54,7 +54,7 @@ Finallement, sélectionner le portgroup "EsxStudents" et cliquer sur OK.
 ## 2. Changer la configuration des deux VM Esxi pour les placer dans le VLAN n°101:
 
 Pour changer le vlan d'une VM Esxi, il faut lancer la console web pour pouvoir modifier les paramètres de l'OS.
-Pour cela cliquer sur la VM et puis sur lancer la console web.
+Pour cela, cliquer sur la VM et puis sur "lancer la console web".
 
 Une fois dans l'Esxi, vous pouvez entrer vos credentials et ensuite appuyer sur la touche F2 pour aller dans le menu des paramètres.
 Dans ce menu, sélectionner Configure Network Management et ensuite VLAN.
@@ -83,7 +83,7 @@ Appuyer ensuite sur la touche Esc pour enregistrer les changements.
 
 ## 3. Ajouter un nouveau portGroup "ServerStudents" dans les hôtes Esxi avec l'id de VLAN n° 103:
 
-Dans la barre de navigation de votre ordinateur tapper l'adresse ip de la machine Esxi à laquelle vous souhaitez vous connecter (Si aucune adresse n'est configurée, référez-vous au tuto précédent).
+Dans la barre de navigation de votre ordinateur, tapper l'adresse ip de la machine Esxi à laquelle vous souhaitez vous connecter (Si aucune adresse n'est configurée, référez-vous au tuto précédent).
 Vous arriverez dans sur une page d'authentification où il faut entrer le nom d'utilisateur et le mot de passe de l'Esxi.
 
 <details>
@@ -95,7 +95,7 @@ Vous arriverez dans sur une page d'authentification où il faut entrer le nom d'
 
 Une fois connecté, vous tomberez sur une nouvelle page dont l'interface peut vous être familière (Vue dans le premier chapitre sur la configuration d'Esxi).
 Ici, cliquer sur "Mise en réseau" puis sur "Ajouter un groupe de ports".
-Dans la fenêtre qui vient de s'ouvrir indiquer le nom du nouveaux portGroup et l'id du VLAN associé (ici ServerStudents et 103).
+Dans la fenêtre qui vient de s'ouvrir, indiquer le nom du nouveaux portGroup et l'id du VLAN associé (ici ServerStudents et 103).
 
 <details>
 <summary>Aide en image</summary>
@@ -129,17 +129,17 @@ Une fois toutes ces manipulations réalisées, vous êtes près à commencer la 
 
 Pour commencer, nous allons créer une nouvelle machine virtuelle pour héberger le serveur windows.
 
-Pour cela effectuer un clique droit sur la machine Esxi hote choisie et sélectionner: "Nouvele machine virtuelle".
+Pour cela effectuer un clic droit sur la machine Esxi hôte choisie et sélectionner: "Nouvele machine virtuelle".
 
 Suiver la configuration habituelle:
 
--   Sélectionner le dossier students dans Dc-Stu,
+-   Sélectionner le dossier "students" dans "Dc-Stu",
 -   Sélectionner l'hote dans lequel la machine sera hébergée,
--   Sélectionner le DataStore 5 pour le stockage
+-   Sélectionner le "DataStore 5" pour le stockage
 -   Pour la compatibilité, sélectionner EsXi 7.0 U2 ou ultérieur,
 -   Sélectionner windows server 2022 en tant que OS invité,
 -   Pour la configuration du matériel indiquer 2Go de CPU, 2Go de mémoire et 60 Go de disque dur,
--   Sélectionner le fichier ISO 'SERVER_EVAL_x64FRE_en-us.iso' dans le dossier ISO depuis la configuration lecteur CD/DVD et cocher "connecté".
+-   Sélectionner le fichier .ISO 'SERVER_EVAL_x64FRE_en-us.iso' dans le dossier "ISO" depuis la configuration lecteur CD/DVD et cocher "connecté".
 
 <details>
 <summary>Aide en images</summary>
@@ -167,7 +167,7 @@ Si vous ne savez pas comment les installer, rendez vous sur [**cette page du wik
 
 ### **B. Changer le nom du serveur**
 
-Pour respecter une bonne nomenclature, nous allons changer le nom du serveur Windwos fraichement créer en utilisant cette nommenclature: _'DC'_ + _'-'_ + _numéro de groupe_.
+Pour respecter une bonne nomenclature, nous allons changer le nom du serveur Windows fraichement créé en utilisant cette nommenclature: _'DC'_ + _'-'_ + _numéro de groupe_.
 Par exemple: DC-1.2
 
 Pour changer le nom d'une machine virtuelle, rien de plus simple! Il vous suffit de faire un clique droit sur la machine et puis de cliquer sur "renommer".
@@ -185,7 +185,7 @@ Cliquer sur "Local Server" dans l'espace de gauche et ensuite cliquer sur le nom
 
 ### **C. Configuration du bon fuseau horaire**
 
-Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server. Pour cela, faite un clique droit sur l'horloge de la barre d'état windows en bas à droite de l'écran. Cliquer sur "Adjust date/time" et dans la section "Time zone" indiquer "(UTC+01:00) Brussels, Copenhagen, Madrid, Paris"
+Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server. Pour cela, faite un clic droit sur l'horloge de la barre d'état windows en bas à droite de l'écran. Cliquer sur "Adjust date/time" et dans la section "Time zone" indiquer "(UTC+01:00) Brussels, Copenhagen, Madrid, Paris"
 
 <details>
 <summary>Aide en images</summary>
@@ -198,7 +198,7 @@ Pour que notre configuration tienne la route, il faut commencer par indiquer le 
 
 ### **D. Configurer l'adressage du Windows Server**
 
-Maitenant il faut configurer l'adressage de note machine virtuelle pour qu'elle puisse communiquer avec les autres vm et avoir accès à internet.
+Maitenant, il faut configurer l'adressage de note machine virtuelle pour qu'elle puisse communiquer avec les autres vm et avoir accès à internet.
 
 Pour cela, il faut se rendre dans le panneau de configuration windows sur la machine virtuelle. Une fois dans cette fenêtre, cliquer sur "View network status and tasks" dans la section "Network and Internet".
 Dans la nouvelle page, sélectionner l'interface où il faut changer l'adresse IP. Ici, c'est la Ethernet0. Ensuite, cliquez sur properties et sélectionner "Internet Protocol Version 4" dans la liste des portocoles.
@@ -401,7 +401,7 @@ Vous devrez ensuite entrer le username et le mot de passe de l'utilisateur AD po
 
 </details>
 
-Et vous pouvez comme sur la capture d'écran, mettre la machine dans l'OU "ordinateurs". 
+Et vous pouvez, comme sur la capture d'écran, mettre la machine dans l'OU "ordinateurs".
 
 # Troubleshooting:
 
