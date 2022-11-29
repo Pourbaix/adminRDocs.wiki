@@ -38,9 +38,9 @@ Ensuite, connectez vous sur l’interface web du vCenter `https://vcenter.ephec-
 
 ## 1. Ajouter les deux VM Esxi dans le nouveau portGroup 'EsxStudents':
 
-Une fois sur vcenter, faites un click droit sur la machine Esxi et rendez-vous dans modifier les paramètres.
+Une fois sur vcenter, faites un clique droit sur la machine Esxi et rendez vous dans modifier les paramètres.
 Ensuite dans "adaptateur réseau", cliquer sur la valeur actuelle puis sur parcourir.
-Finallement, sélectionner le portgroup "EsxStudents" et cliquer sur OK.
+Finalement, sélectionner le portgroup "EsxStudents" et cliquer sur OK.
 
 <details>
 <summary>Aide en image</summary>
@@ -83,7 +83,7 @@ Appuyer ensuite sur la touche Esc pour enregistrer les changements.
 
 ## 3. Ajouter un nouveau portGroup "ServerStudents" dans les hôtes Esxi avec l'id de VLAN n° 103:
 
-Dans la barre de navigation de votre ordinateur, tapper l'adresse ip de la machine Esxi à laquelle vous souhaitez vous connecter (Si aucune adresse n'est configurée, référez-vous au tuto précédent).
+Dans la barre de navigation de votre ordinateur, taper l'adresse ip de la machine Esxi à laquelle vous souhaitez vous connecter (Si aucune adresse n'est configurée, référez-vous au tuto précédent).
 Vous arriverez dans sur une page d'authentification où il faut entrer le nom d'utilisateur et le mot de passe de l'Esxi.
 
 <details>
@@ -125,6 +125,7 @@ Une fois toutes ces manipulations réalisées, vous êtes près à commencer la 
 
 # Configuration de Active Directory
 
+L'Active Directory est une base de donnée qui centralise les informations des utilisateurs et des ressources dans un réseau window. Pour créer notre Active Directory nous avons tout d'abord besoin d'installer un serveur windows
 ## Création d'une vm Windows Server
 
 Pour commencer, nous allons créer une nouvelle machine virtuelle pour héberger le serveur windows.
@@ -161,7 +162,7 @@ Il est possible que au moment où vous lancez la nouvelle machine virtuelle, vou
 
 ### **A. Installation des VMWare Tools**
 
-Premièrement nous allons activer les VMWare Tools pour faciliter l'utilisation et l'intégration avec notre VM.
+Premièrement nous allons activer les VMWare Tools pour faciliter l'utilisation et l'intégration avec notre Machine virtuelle VMWare tools va vous permettre de d'améliorer les performances de votre machine virtuelle et d'utiliser un grand nombre de fonction dans les produits vmware. pour plus d'infos veuillez vous référer à ce [lien](https://docs.vmware.com/fr/VMware-vSphere/6.0/com.vmware.vsphere.html.hostclient.doc/GUID-28C39A00-743B-4222-B697-6632E94A8E72.html#:~:text=VMware%20Tools%20est%20une%20suite,simples%20dans%20les%20produits%20VMware.)
 
 Si vous ne savez pas comment les installer, rendez vous sur [**cette page du wiki**](https://github.com/Pourbaix/adminRDocs/wiki/Installer-VMWare-Tools) qui explique comment faire.
 
@@ -184,8 +185,9 @@ Cliquer sur "Local Server" dans l'espace de gauche et ensuite cliquer sur le nom
 </details>
 
 ### **C. Configuration du bon fuseau horaire**
+Il est necessaire de configurer le bon fuseau horaire afin qu'il n'y est pas de décalage entre le client et le serveur ce qui risque d'intérrompre toutes les connexions à notre serveur.
 
-Pour que notre configuration tienne la route, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server. Pour cela, faite un clic droit sur l'horloge de la barre d'état windows en bas à droite de l'écran. Cliquer sur "Adjust date/time" et dans la section "Time zone" indiquer "(UTC+01:00) Brussels, Copenhagen, Madrid, Paris"
+Pour cela, il faut commencer par indiquer le bon fuseau horaire dans la machine Windows Server. Pour cela, faite un clic droit sur l'horloge de la barre d'état windows en bas à droite de l'écran. Cliquer sur "Adjust date/time" et dans la section "Time zone" indiquer "(UTC+01:00) Brussels, Copenhagen, Madrid, Paris"
 
 <details>
 <summary>Aide en images</summary>
@@ -206,6 +208,7 @@ Une fois le protocole sélectionné, cliquer sur "properties" et vous pouvez mai
 
 Une fois la configuration IP finie, vous pouvez, si vous le souhaitez, cocher la case "Validate settings upon exit", ce qui va déclencher une analyse windows du réseau pour tester la connectivité.
 
+Dans le cas où vous rencontrez des soucis avec l'adressage statique, vueillez suivre la procédure *Adressage statique* dans la partie **Troobleshooting** 
 <details>
 <summary>Aide en images</summary>
 
@@ -290,6 +293,8 @@ Après le redémarrage, vous pouvez tester (dans l'invite de commande) si tout �
 </details>
 
 ### **F. Ajout d'Organization Units, d'utilisateurs et de groupes**
+
+Une Organization Units (OU) est un dossier sur l'active directory qui contiendra vos objets qui peuvent être soit des utilisateurs, soit des groupes.
 
 Tous d'abord, pour gérer les Organization Units il faut se rendre dans la partie "Tools" en haut à droite de l'écran (Voir ScreenShot).
 
@@ -395,7 +400,7 @@ Vous devrez ensuite entrer le username et le mot de passe de l'utilisateur AD po
 </details>
 
 <details>
-<summary>Pour finir, vous pouvez vous rendre dans le DC et vérifier que la machine à bien été ajouté:</summary>
+<summary>Pour finir, vous pouvez vous rendre dans le DC et vérifier que la machine a bien été ajoutée:</summary>
 
 ![Capture d’écran 2022-11-29 142948](https://user-images.githubusercontent.com/71372371/204542142-616a3db3-3b32-4d2c-b0f2-55ca38bd8323.png)
 
@@ -407,9 +412,9 @@ Et vous pouvez, comme sur la capture d'écran, mettre la machine dans l'OU "ordi
 
 1. **Problème de compatibilité Intel vt-x/ept:**
 
-Lors du lancement d'une machine virtuelle qui se trouve elle même dans une machine virtuelle, il se peut que quelque soucis se présentent. Ici un message d'erreur apparaitra pour vous informer que la machine n'est pas compatible avec la technologie de virtualisation "Intel vt-x/ept". Pas de panique!
+Lors du lancement d'une machine virtuelle qui se trouve elle même dans une machine virtuelle, il se peut que quelques soucis se présentent. Ici un message d'erreur apparaitra pour vous informer que la machine n'est pas compatible avec la technologie de virtualisation "Intel vt-x/ept". Pas de panique!
 
-Pour résoudre ce problème il faut activé une option sur la VM hôte. Pour cela rendez-vous dans les paramètres de cette dernière et dans le premier onglet nommé "Matériel Virtuel", il y un champ CPU. Cliquer dessus pour dérouler une vue avec une option à cocher nommée "Exposer l'assistance matérielle à la virtualisation au SE invité". Il faut cocher cette case pour résoudre le problème.
+Pour résoudre ce problème il faut activé une option sur la VM hôte. Pour cela rendez-vous dans les paramètres de cette dernière et dans le premier onglet nommé "Matériel Virtuel", il y'a un champ CPU. Cliquer dessus pour dérouler une vue avec une option à cocher nommée "Exposer l'assistance matérielle à la virtualisation au SE invité". Il faut cocher cette case pour résoudre le problème.
 
 Il est important de préciser que cette case ne peut être cochée si votre VM est en marche. Veillez donc à l'arrêter avant de faire cette manipulation.
 
@@ -421,8 +426,24 @@ Il est important de préciser que cette case ne peut être cochée si votre VM e
 
 </details>
 
-[A compléter]
 
+2. **Adressage Statique:**
+
+Commencer par ouvrir une invite de commande en mode adminstrateur
+
+Entrez la commande suivante afin de visualiser toutes les interfaces réseau
+
+```
+netsh interface ipv4 show config
+```
+
+Une fois que vous aviez repéré l'interface que vous souhaitez modifié, entrez la commande suivante pour configurer uniquement l'ipv4 et le masque
+
+```
+netsh interface ipv4 set address name="<nom-interface>" static <ipv4> <masque-réseau>
+```
+
+Après avoir changer l'interface, il ne vous reste plus qu'à modifier les paramètre de votre interface. Allez dans les paramètre de votre interface réseau et éditer l'adressage pour ajouter la  *default gateway* et *l'ipv4 du serveur dns* qui est 10.128.3.1 dans notre cas
 # Sources
 
 -   [Ajuster le fuseau horaire sous windows](http://woshub.com/how-to-set-timezone-from-command-prompt-in-windows/)
