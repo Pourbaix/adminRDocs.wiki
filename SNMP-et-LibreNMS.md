@@ -72,8 +72,8 @@ On n'aurra donc plus besoin d'utiliser les OIDs lors des requêtes. 👍
 
 ### Maintenant, nous pouvons utiliser la commande 'snmpget' pour aller chercher différentes informations sur la machine cible (10.0.0.201):
 
-- Type de device => 
-- Modèle => 
-- Personne de contact => 
-- Emplacement => 
-- Nombre de PSU (Power Supply Unit) => 
+- Type de device => `snmpget -v2c -c public 10.0.0.201 sysDescr.0`
+- Modèle => `snmpget -v2c -c public 10.0.0.201 sysDescr.0`
+- Personne de contact => `snmpget -v2c -c public 10.0.0.201 sysContact.0`
+- Emplacement => `snmpget -v2c -c public 10.0.0.201 sysLocation.0`
+- Nombre de PSU (Power Supply Unit) => ?
