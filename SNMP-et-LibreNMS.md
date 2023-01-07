@@ -69,3 +69,11 @@ On n'aurra donc plus besoin d'utiliser les OIDs lors des requêtes. 👍
 [*Voir ici pour plus d'infos sur les MIBs et leurs configurations*](https://net-snmp.sourceforge.io/wiki/index.php/TUT:Using_and_loading_MIBS)
 
 ## :one: Étape n°1: Utiliser `snmpget` et `snmpwalk` pour déduire des informations sur une machine.
+
+### Maintenant, nous pouvons utiliser la commande 'snmpget' pour aller chercher différentes informations sur la machine cible (10.0.0.201):
+
+- Type de device => 
+- Modèle => 
+- Personne de contact => 
+- Emplacement => 
+- Nombre de PSU (Power Supply Unit) => 
