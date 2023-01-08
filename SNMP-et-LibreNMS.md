@@ -198,7 +198,7 @@ docker inspect <container-id-librenms>
 <details>
 <summary>Aide en Image</summary>
 
-![image]()
+![image](https://user-images.githubusercontent.com/74672498/211210215-d33a3374-fabd-44dc-9dab-21ec2cc85634.png)
 
 </details>
 
@@ -207,11 +207,19 @@ docker inspect <container-id-librenms>
 
 Inscrivez vous en entrant vos informations d'identification
 
-<details>
-<summary>Aide en Image</summary>
+![image](https://user-images.githubusercontent.com/74672498/211210294-ad7cf33e-9a2a-4f5f-bc49-4e6f000d4e1b.png)
 
-![image]()
 
-</details>
+
+![image](https://user-images.githubusercontent.com/74672498/211210324-014cbe69-9dbc-42f7-90f7-8151f1659cf2.png)
+
+
+
+- Ajoutez un hôte dans librenms
+
+Rendez vous sur l'onglet Devices puis vous faite `add-device` ensuite vous pouvez entrez les informations sur votre hôte. Notez que le port udp par défaut de snmp est le port 161
+
+![image](https://user-images.githubusercontent.com/74672498/211210452-c4e26711-8182-4cbd-8fa2-f46adedcdd77.png)
+
 
 
