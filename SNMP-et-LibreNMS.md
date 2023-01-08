@@ -77,3 +77,35 @@ On n'aurra donc plus besoin d'utiliser les OIDs lors des requêtes. 👍
 - Personne de contact => `snmpget -v2c -c public 10.0.0.201 sysContact.0`
 - Emplacement => `snmpget -v2c -c public 10.0.0.201 sysLocation.0`
 - Nombre de PSU (Power Supply Unit) => ?
+
+## :two: Étape n°2: Utiliser libreNMS pour manager la machine 10.0.0.201
+
+### Installer libreNMS:
+
+Pour pouvoir monitorer la machine cible, il faut d'abord installer libreNSM. Nous allons l'installer sur la même machine utilisée pour les requêtes SNMP, c'est à dire notre serveur ubuntu.
+
+Plusieurs solutions d'installation s'offrent à nous. Nous avons choisi dans ce cas-ci d'utiliser un package que nous pourrons simplement télécharger sur notre serveur. Néanmoins il y a pas mal d'étapes de configuration:
+
+:triangular_flag_on_post: *Avant tout n'oublier pas mettre les paquets à jour avec la commande `sudo apt update`!*
+
+#### **A. Créer un nouvel utilisateur**
+
+Nous devons d'abord créer un nouvelle utilisateur pour libreNMS.   
+Pour cela effectuer la commande: `sudo useradd librenms -d /opt/librenms -M -r`
+
+#### **B. Installer nginx, mariadb et PHP**
+
+LibreNMS à besoins de ces trois composants pour fonctionner et nous allons donc également les installer.
+
+- Installer nginx:
+
+- Installer mariadb:
+
+- installer PHP:
+
+#### **C. Configurer nginx**
+
+#### **D. Configurer mariadb**
+
+
+
