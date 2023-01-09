@@ -242,3 +242,6 @@ Pour finir on peut créer l'alerte en cliquant sur le bouton "save rule".
 
 Pour plus d'infos sur les différents types de données utilisables dans les alertes cliquer [ici](https://docs.librenms.org/Alerting/Entities/).
 
+
+![image](https://user-images.githubusercontent.com/71372371/211348184-abc255dd-4bdf-4d30-8db8-1707fc28bb9d.png)
+
