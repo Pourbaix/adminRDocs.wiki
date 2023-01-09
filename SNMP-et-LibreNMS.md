@@ -221,5 +221,18 @@ Rendez vous sur l'onglet Devices puis vous faite `add-device` ensuite vous pouve
 
 ![image](https://user-images.githubusercontent.com/74672498/211210452-c4e26711-8182-4cbd-8fa2-f46adedcdd77.png)
 
+Après avoir ajouter votre device, vous pouvez également ajouter une alerte:
+Pour cela rendez-vous dans l'onglet "alert" puis cliquer sur "alert rules". Ici vous pourrez ajouter des nouvelles alerte en cliquant sur le bouton vert "create new alert rule" qui se trouve en haut à droite de l'écran.
 
+Un popup comme celui-ci devrait s'afficher:
+
+![image](https://user-images.githubusercontent.com/71372371/211319913-e27b5161-dc3f-4b7b-b240-647b35c822d9.png)
+
+Ici vous pouvez alors paramétrer votre alerte. Exemple: "Pour une alerte qui se déclenche lorsque la mémoire vive de ce device est à
+plus de 60% pendant au moins 1 minutes". Pour cette alerte, indiquer d'abord un nom puis dans la zone de query juste en dessous préciser la donnée à vérifier et à quoi vous voulez la vérifier. Dans ce cas-ci, on sélectionne "mempools.mempool_perc" et on indique "greater" et "60" car on souhaite avoir l'alerte quand la mémoire est utilisée à plus de 60%.
+Ensuite on sélectionner le device concerné dans la section "Match devices, groups...".
+
+![image](https://user-images.githubusercontent.com/71372371/211319725-8fba864b-51cb-4c01-8013-104ab114d3f7.png)
+
+Pour finir on peut créer l'alerte en cliquant sur le bouton "save rule"
 
