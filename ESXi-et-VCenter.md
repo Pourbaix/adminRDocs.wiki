@@ -6,7 +6,7 @@ Pour avoir accès à Vcenter et au datacenter, nous devons nous connecter à Ope
 
 ![image](https://user-images.githubusercontent.com/71372371/195975877-2f7467f1-9e7d-4ebb-b163-933355cb0865.png)
 
-Une fois la connexion établie nous pouvons nous rendre sur la page  "https://vcenter.ephec-ti.lab" pour commencer la découverte de VCenter et entrez les mêmes informations d'authentification qui sont sur votre VPN pour pouvoir acceder à Vcenter.
+Une fois la connexion établie nous pouvons nous rendre sur la page "https://vcenter.ephec-ti.lab" pour commencer la découverte de VCenter et entrez les mêmes informations d'authentification qui sont sur votre VPN pour pouvoir acceder à Vcenter.
 
 ## 2. Création des VMs dans VCenter:
 
@@ -22,16 +22,13 @@ Nous allons ensuite paramétrer cette nouvelle machine:
 
 ![image](https://user-images.githubusercontent.com/71372371/195976264-ca515128-2bc5-4967-9c60-18eacaa795ec.png)
 
-
 - Puis, nommé la et choisisser l'emplacement Students qui se trouve dans Labo Stu:
 
 ![image](https://user-images.githubusercontent.com/71372371/195976273-ee0ed1a6-3459-45f9-9a4f-a37d18ad095b.png)
 
-
 - Ensuite, choisisser la ressource de calcul pour la nouvelle VM. Dans ce cas si, nous pouvons choisir n'importe quel machine dans Infra Stu.
 
 ![image](https://user-images.githubusercontent.com/71372371/195976364-a31925ef-cbf6-414e-a8e6-233e2b7a8d33.png)
-
 
 - Continuons en choisissant l'espace de stockage pour notre VM. Nous allons ici choisir l'espace "vsanDatastore":
 
@@ -48,7 +45,6 @@ Nous allons ensuite paramétrer cette nouvelle machine:
 - Poursuivons avec la sélection du matériel virtuel de la nouvelle VM. Choisisser 4 Coeur et 4Go de mémoire. Attention, il faut bien cocher la box "connecter" à coté du champ lecteur CD/DVD.
 
 ![image](https://user-images.githubusercontent.com/71372371/195976860-ba540e6c-a341-4fab-bc1e-f2be22dfbd29.png)
-
 
 - Il faut également, toujours dans la section 7, choisir l'ISO en sélectionnant "Fichier ISO banque de données" pour le champ lecteur CD/DVD. Une fenêtre va ensuite s'ouvrir et vous devez vous rendre dans vsanDatastore puis dans ISO et sélectionner l'iso "VMWare VMVisor Installer".
 
@@ -70,7 +66,6 @@ Sur l'écran de détails cliquer sur terminer.
 
 ![admin4](https://user-images.githubusercontent.com/71372371/197778687-0a123d3c-68ee-46fc-b068-1f21f74e3b91.PNG)
 
-
 Une fois le cluster créé, il faut ajouter les VMs créées précédemment dans ce dernier.
 Cependant, avant de pouvoir les mettres dans le cluster, il faut leurs attribuer une adresse ip.
 
@@ -82,18 +77,17 @@ Une fois l'adresse attribuée on peut ajouter les machine au cluster:
 
 ![admin8](https://user-images.githubusercontent.com/71372371/197790635-66f28305-d921-4316-98bf-c8095adccb53.PNG)
 
-
 ## Questions:
 
 - Quelle est la différence entre le clone de machines et les templates dans vcenter?
-Pourquoi les templates n'ont pas été utilisé dans ce cas
+  Pourquoi les templates n'ont pas été utilisé dans ce cas
 
 Le template agit comme une image de référence pour une machine virtuelle avec les configurations prédéfinies selon les normes de votre organisation.
 Le clonage d'une machine virtuelle crée une copie exacte de la machine virtuelle avec la même configuration et le logiciel installé sans effectuer de paramètres supplémentaires.
 
-
 - Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux
-fonctions dépendent de vMotion, de quoi s'agit il?
+  fonctions dépendent de vMotion, de quoi s'agit il?
 
+DRS (Distributed Resource Scheduler) et HA (High Availability) sont deux fonctionnalités de gestion de la virtualisation de serveurs proposées par VMware. DRS permet de répartir de manière dynamique les charges de travail sur les différents serveurs physiques du cluster, tandis que HA permet de mettre en place une haute disponibilité des machines virtuelles en cas de panne d'un serveur physique.
 
-
+vMotion est une technologie qui permet de déplacer des machines virtuelles d'un serveur physique à un autre, sans interruption de service. Cette technologie est utilisée par DRS et HA pour atteindre leurs objectifs respectifs. Par exemple, DRS peut utiliser vMotion pour déplacer une machine virtuelle d'un serveur surchargé vers un serveur moins chargé, tandis que HA peut utiliser vMotion pour déplacer rapidement une machine virtuelle sur un serveur de secours en cas de panne d'un serveur principal.
